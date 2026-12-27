@@ -41,6 +41,7 @@ export default function SeriePage({ params }) {
   const [user, setUser] = useState(null);
   const [vip, setVip] = useState(false);
   const [authChecked, setAuthChecked] = useState(false);
+  const [view, setView] = useState("menu");
 
   useEffect(() => {
     supabase.rpc("increment_view", { sid: s.id });
@@ -71,7 +72,7 @@ export default function SeriePage({ params }) {
     if (!user) { showToast("Creează cont ca să vezi episoadele. Trailerul e gratuit."); return; }
     if (!ep.src) { showToast(`Episodul ${ep.n} se filmează acum. Revino mâine!`); return; }
     if (vip || unlocked.includes(ep.n)) {
-      setCurrent(ep);
+      setCurrent(ep); setView("player");
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
@@ -84,7 +85,7 @@ export default function SeriePage({ params }) {
     }
     setCoins(data);
     setUnlocked([...unlocked, ep.n]);
-    setCurrent(ep);
+    setCurrent(ep); setView("player");
     showToast(`Episodul ${ep.n} deblocat! -${ep.coins} monede`);
   }
 
@@ -95,7 +96,45 @@ export default function SeriePage({ params }) {
         <div className="coins">🪙 {coins ?? "…"}</div>
       </header>
 
+      {view === "menu" ? (
+        <div className="playerWrap">
+          <div style={{ position: "relative", borderRadius: 16, overflow: "hidden" }}>
+            <img src={s.poster} alt={s.title} style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", objectPosition: "center 18%", filter: "brightness(.75)" }} />
+            <button onClick={() => play(s.episodes[0])} style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, background: "transparent", border: 0, color: "#fff", cursor: "pointer" }}>
+              <span style={{ width: 76, height: 76, borderRadius: 99, background: "rgba(255,255,255,.92)", color: "#000", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 30 }}>▶</span>
+              <span style={{ fontWeight: 900, fontSize: 18 }}>Trailer · Episodul 1</span>
+            </button>
+          </div>
+          <h1 style={{ fontSize: 36, fontWeight: 900, marginTop: 22, lineHeight: 1.1 }}>{s.title}</h1>
+          <p style={{ color: "#9a9aad", marginTop: 8 }}>{s.genre} · 2026 · 16+ · {s.totalEpisodes} episoade · HD</p>
+          <p style={{ fontSize: 17, lineHeight: 1.6, marginTop: 14, maxWidth: 720 }}>{s.synopsis}</p>
+          <div className="actions">
+            <button className={liked ? "on" : ""} onClick={() => setLiked(!liked)}>❤️ {liked ? "34,2K" : "34,1K"}</button>
+            <button className={saved ? "on" : ""} onClick={() => { setSaved(!saved); showToast(saved ? "Scos din lista ta" : "Salvat în lista ta"); }}>🔖 Lista mea</button>
+            <button onClick={() => { navigator.clipboard?.writeText(window.location.href); showToast("Link copiat! Trimite-l prietenilor."); }}>↗ Distribuie</button>
+          </div>
+          <h2 style={{ marginTop: 30, fontSize: 24, fontWeight: 900 }}>Sezonul 1</h2>
+          <p style={{ color: "#9a9aad", marginTop: 6 }}>90 de monede cadou la înscriere · 30 de monede/episod · VIP nelimitat</p>
+          <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 18 }}>
+            {Array.from({ length: s.totalEpisodes }, (_, i) => {
+              const ep = s.episodes.find((e) => e.n === i + 1) || { n: i + 1, title: "În curând", duration: "1:00", coins: 30 };
+              const open = !!user && (vip || unlocked.includes(ep.n));
+              return (
+                <button key={ep.n} onClick={() => play(ep)} style={{ display: "flex", alignItems: "center", gap: 16, textAlign: "left", background: "#141a24", border: "1px solid #232c3d", borderRadius: 14, padding: "12px 16px", color: "#fff", cursor: "pointer" }}>
+                  <img src={s.poster} alt="" style={{ width: 54, height: 76, objectFit: "cover", objectPosition: "center 15%", borderRadius: 8 }} />
+                  <span style={{ flex: 1 }}>
+                    <span style={{ display: "block", fontWeight: 800, fontSize: 16 }}>{ep.n}. {ep.title}</span>
+                    <span style={{ display: "block", color: "#9a9aad", marginTop: 4, fontSize: 14 }}>{ep.duration} · {ep.src ? (open ? "Deblocat" : "30 de monede") : "Se filmează acum"}</span>
+                  </span>
+                  <span style={{ fontSize: 20 }}>{open ? "▶" : "🔒"}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ) : (
       <div className="playerWrap">
+        <button className="proBtnGray" onClick={() => setView("menu")} style={{ marginBottom: 14 }}>← Episoade</button>
         {authChecked && (!user || (!vip && !unlocked.includes(current.n))) ? (
           <div style={{ position: "relative", borderRadius: 16, overflow: "hidden" }}>
             <img src={s.poster} alt={s.title} style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", objectPosition: "center 18%", filter: "brightness(.55)" }} />
@@ -145,7 +184,7 @@ export default function SeriePage({ params }) {
             <img src={s.poster} alt="" />
             <div>
               <div className="epSheetTitle">{s.title}</div>
-              <div className="v3Muted">{s.totalEpisodes} episoade · Primele 3 gratis</div>
+              <div className="v3Muted">{s.totalEpisodes} episoade · Sezonul 1</div>
             </div>
           </div>
           <div className="epRanges"><span className="active">1–30</span><span>31–50</span></div>
@@ -162,9 +201,10 @@ export default function SeriePage({ params }) {
           </div>
         </div>
         <p style={{ color: "#9a9aad", marginTop: 14, fontSize: 14 }}>
-          Episoadele 11–30 apar zilnic. Activează notificările ca să nu pierzi niciun cliffhanger.
+          Episoadele noi apar zilnic. Activează notificările ca să nu pierzi niciun cliffhanger.
         </p>
       </div>
+      )}
       {toast && <div className="toast">{toast}</div>}
     </main>
   );
