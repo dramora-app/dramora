@@ -9,7 +9,7 @@ import { supabase } from "../lib/supabase";
 export default function Home() {
   const [heroIdx, setHeroIdx] = useState(0);
   const [myList, setMyList] = useState([]);
-  const [coins, setCoins] = useState(100);
+  const [coins, setCoins] = useState(null);
   const [toast, setToast] = useState("");
   const [user, setUser] = useState(null);
   const [viewCounts, setViewCounts] = useState({});
@@ -24,9 +24,9 @@ export default function Home() {
       const u = await getUser();
       if (!u) return;
       const remote = await loadRemote(u.id);
-      setCoins(remote.coins);
+      if (remote.coins !== null) setCoins(remote.coins);
       setMyList(remote.myList);
-      localStorage.setItem("dramora_coins", String(remote.coins));
+      if (remote.coins !== null) localStorage.setItem("dramora_coins", String(remote.coins));
     };
     window.addEventListener("focus", refreshRemote);
     document.addEventListener("visibilitychange", refreshRemote);
@@ -37,9 +37,9 @@ export default function Home() {
       setUser(u);
       if (u) {
         const remote = await loadRemote(u.id);
-        setCoins(remote.coins);
+        if (remote.coins !== null) setCoins(remote.coins);
         setMyList(remote.myList);
-        localStorage.setItem("dramora_coins", String(remote.coins));
+        if (remote.coins !== null) localStorage.setItem("dramora_coins", String(remote.coins));
         localStorage.setItem("dramora_mylist", JSON.stringify(remote.myList));
       }
     });
@@ -84,7 +84,7 @@ export default function Home() {
           </nav>
           <div className="proRight">
             <Link href="/search">🔍</Link>
-            <span>🪙 {coins}</span>
+            <span>🪙 {coins ?? "…"}</span>
             {user ? (
               <Link href="/profile" className="proAvatar" title={user.email}>✓</Link>
             ) : (

@@ -33,7 +33,7 @@ export default function SeriePage({ params }) {
     );
   }
   const [current, setCurrent] = useState(s.episodes[0]);
-  const [coins, setCoins] = useState(100);
+  const [coins, setCoins] = useState(null);
   const [unlocked, setUnlocked] = useState([]);
   const [liked, setLiked] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -53,11 +53,11 @@ export default function SeriePage({ params }) {
       setAuthChecked(true);
       if (usr) {
         const remote = await loadRemote(usr.id);
-        setCoins(remote.coins);
+        if (remote.coins !== null) setCoins(remote.coins);
         setVip(!!remote.vipUntil && new Date(remote.vipUntil) > new Date());
         const mine = remote.unlocked.filter((k) => k.startsWith(s.id + ":")).map((k) => Number(k.split(":")[1]));
         setUnlocked(mine);
-        localStorage.setItem("dramora_coins", String(remote.coins));
+        if (remote.coins !== null) localStorage.setItem("dramora_coins", String(remote.coins));
         localStorage.setItem("dramora_unlocked", JSON.stringify(mine));
       }
     }
@@ -99,7 +99,7 @@ export default function SeriePage({ params }) {
     <main>
       <header>
         <Link href="/" className="logo">DRAM<span>ORA</span></Link>
-        <div className="coins">🪙 {coins}</div>
+        <div className="coins">🪙 {coins ?? "…"}</div>
       </header>
 
       <div className="playerWrap">
@@ -109,7 +109,7 @@ export default function SeriePage({ params }) {
             <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14, textAlign: "center", padding: 20 }}>
               <div style={{ fontSize: 46 }}>🔒</div>
               <div style={{ fontWeight: 900, fontSize: 22, color: "#fff" }}>{user ? "Deblochează episodul cu 30 de monede sau VIP" : "Episodul se vede doar cu cont"}</div>
-              <div style={{ color: "#e2e8f0" }}>{user ? `Ai ${coins} monede. Alege episodul din grilă ca să-l deblochezi.` : "Creează cont gratis și primești 90 de monede — primele 3 episoade cadou."}</div>
+              <div style={{ color: "#e2e8f0" }}>{user ? `Ai ${coins ?? "…"} monede. Alege episodul din grilă ca să-l deblochezi.` : "Creează cont gratis și primești 90 de monede — primele 3 episoade cadou."}</div>
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
                 {user ? (
                   <button className="proBtnWhite" onClick={() => play(current)}>🔓 Deblochează cu 30 de monede</button>
