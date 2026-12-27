@@ -17,3 +17,4 @@ begin
   on conflict (series_id) do update set pos_x=excluded.pos_x,pos_y=excluded.pos_y,zoom=excluded.zoom,updated_at=now();
 end; $$;
 grant execute on function public.admin_set_hero(text,int,int,numeric) to authenticated;
+grant select on public.hero_settings to anon; grant select on public.hero_settings to authenticated;
