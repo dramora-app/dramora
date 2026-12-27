@@ -57,17 +57,12 @@ export default function Home() {
             <a href="#lista">Lista mea</a>
           </nav>
           <div className="proRight">
-            <span>🔍</span>
+            <Link href="/search">🔍</Link>
             <span>🪙 {coins}</span>
             {user ? (
-              <button className="proAvatar" title={user.email} onClick={async () => { await signOut(); setUser(null); showToast("Te-ai deconectat."); }}>✓</button>
+              <Link href="/profile" className="proAvatar" title={user.email}>✓</Link>
             ) : (
-              <button className="proBtnWhite" style={{ padding: "9px 18px", fontSize: 14 }} onClick={async () => {
-                const email = window.prompt("Emailul tău pentru cont Dramora:");
-                if (!email) return;
-                const { error } = await signIn(email);
-                showToast(error ? "Eroare: " + error.message : "Ți-am trimis linkul de conectare pe email.");
-              }}>Intră în cont</button>
+              <Link href="/login" className="proBtnWhite" style={{ padding: "9px 18px", fontSize: 14 }}>Intră în cont</Link>
             )}
           </div>
         </header>
