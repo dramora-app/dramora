@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { series, cast } from "../lib/data";
 import { getUser, signIn, signOut, loadRemote, saveListItem } from "../lib/store";
+import { supabase } from "../lib/supabase";
 
 export default function Home() {
   const hero = series[0];
@@ -10,6 +11,7 @@ export default function Home() {
   const [coins, setCoins] = useState(100);
   const [toast, setToast] = useState("");
   const [user, setUser] = useState(null);
+  const [viewCounts, setViewCounts] = useState({});
 
   useEffect(() => {
     const l = localStorage.getItem("dramora_mylist");
@@ -26,6 +28,9 @@ export default function Home() {
     };
     window.addEventListener("focus", refreshRemote);
     document.addEventListener("visibilitychange", refreshRemote);
+    supabase.from("series_views").select("series_id,views").then(({ data }) => {
+      if (data) setViewCounts(Object.fromEntries(data.map((r) => [r.series_id, r.views])));
+    });
     getUser().then(async (u) => {
       setUser(u);
       if (u) {

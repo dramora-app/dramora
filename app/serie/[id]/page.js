@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { series } from "../../../lib/data";
 import { getUser, loadRemote, saveCoins, saveUnlocked } from "../../../lib/store";
+import { supabase } from "../../../lib/supabase";
 
 export default function SeriePage({ params }) {
   const s = series.find((x) => x.id === params.id) || series[0];
@@ -21,6 +22,7 @@ export default function SeriePage({ params }) {
     const u = localStorage.getItem("dramora_unlocked");
     if (c) setCoins(Number(c));
     if (u) setUnlocked(JSON.parse(u));
+    supabase.rpc("increment_view", { sid: s.id });
     getUser().then(async (usr) => {
       setUser(usr);
       setAuthChecked(true);

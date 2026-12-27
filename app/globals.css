@@ -299,3 +299,7 @@ body { background: #0d0a14; }
 .proHero > img { object-position: 72% 18%; }
 .proTopItem img, .proThumb img, .v3Card img, .v3CastCard img, .proContinue img { object-position: center 18%; }
 .proHero > img { object-position: 70% 0%; }
+
+/* Fara bare de scroll vizibile */
+.proTopRow, .proThumbRow, .v3Row { scrollbar-width: none; -ms-overflow-style: none; }
+.proTopRow::-webkit-scrollbar, .proThumbRow::-webkit-scrollbar, .v3Row::-webkit-scrollbar { display: none; }
