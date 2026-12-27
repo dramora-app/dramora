@@ -1,0 +1,85 @@
+"use client";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { series } from "../../../lib/data";
+
+export default function SeriePage({ params }) {
+  const s = series.find((x) => x.id === params.id) || series[0];
+  const [current, setCurrent] = useState(s.episodes[0]);
+  const [coins, setCoins] = useState(100);
+  const [unlocked, setUnlocked] = useState([]);
+  const [liked, setLiked] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [toast, setToast] = useState("");
+
+  useEffect(() => {
+    const c = localStorage.getItem("dramora_coins");
+    const u = localStorage.getItem("dramora_unlocked");
+    if (c) setCoins(Number(c));
+    if (u) setUnlocked(JSON.parse(u));
+  }, []);
+
+  function showToast(msg) {
+    setToast(msg);
+    setTimeout(() => setToast(""), 2600);
+  }
+
+  function play(ep) {
+    if (ep.free || unlocked.includes(ep.n)) {
+      setCurrent(ep);
+      if (!ep.src) showToast(`Episodul ${ep.n} se filmează acum. Revino mâine!`);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    if (coins >= ep.coins) {
+      const newCoins = coins - ep.coins;
+      const newUnlocked = [...unlocked, ep.n];
+      setCoins(newCoins);
+      setUnlocked(newUnlocked);
+      localStorage.setItem("dramora_coins", String(newCoins));
+      localStorage.setItem("dramora_unlocked", JSON.stringify(newUnlocked));
+      setCurrent(ep);
+      showToast(`Episodul ${ep.n} deblocat! -${ep.coins} monede`);
+    } else {
+      showToast("Nu ai destule monede. Ia un pachet de pe pagina principală.");
+    }
+  }
+
+  return (
+    <main>
+      <header>
+        <Link href="/" className="logo">DRAM<span>ORA</span></Link>
+        <div className="coins">🪙 {coins}</div>
+      </header>
+
+      <div className="playerWrap">
+        <video key={current.n} className="main" src={current.src || "/videos/ep1.mp4"} poster="/poster1.jpg" controls autoPlay playsInline />
+        <h2 style={{ marginTop: 16 }}>{s.title}</h2>
+        <p style={{ color: "#9a9aad", marginTop: 6 }}>
+          Episodul {current.n}: {current.title} · {s.genre}
+        </p>
+        <div className="actions">
+          <button className={liked ? "on" : ""} onClick={() => setLiked(!liked)}>❤️ {liked ? "34,2K" : "34,1K"}</button>
+          <button className={saved ? "on" : ""} onClick={() => { setSaved(!saved); showToast(saved ? "Scos din lista ta" : "Salvat în lista ta"); }}>🔖 Salvează</button>
+          <button onClick={() => { navigator.clipboard?.writeText(window.location.href); showToast("Link copiat! Trimite-l prietenilor."); }}>↗ Distribuie</button>
+        </div>
+
+        <h3 style={{ marginTop: 22 }}>Episoade ({s.totalEpisodes})</h3>
+        <div className="epList">
+          {s.episodes.map((ep) => (
+            <button key={ep.n} className={`ep ${current.n === ep.n ? "active" : ""}`} onClick={() => play(ep)}>
+              <span className="num">{ep.n}</span>
+              <span>{ep.title}</span>
+              <span className="dur">{ep.duration}</span>
+              {ep.free || unlocked.includes(ep.n) ? <span className="free">▶ GRATIS</span> : <span className="lock">🔒 {ep.coins} 🪙</span>}
+            </button>
+          ))}
+        </div>
+        <p style={{ color: "#9a9aad", marginTop: 14, fontSize: 14 }}>
+          Episoadele 11–30 apar zilnic. Activează notificările ca să nu pierzi niciun cliffhanger.
+        </p>
+      </div>
+      {toast && <div className="toast">{toast}</div>}
+    </main>
+  );
+}
