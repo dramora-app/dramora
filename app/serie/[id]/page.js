@@ -107,7 +107,7 @@ export default function SeriePage({ params }) {
       {view === "menu" ? (
         <div className="playerWrap">
           <div style={{ position: "relative", borderRadius: 16, overflow: "hidden" }}>
-            <img src={s.poster} alt={s.title} style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", objectPosition: "center 18%", filter: "brightness(.75)" }} />
+            <img src={s.backdrop || s.poster} alt={s.title} style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", objectPosition: "center 18%", filter: "brightness(.75)" }} />
             {trailer && s.trailer ? (
               <video className="main" src={s.trailer} controls autoPlay playsInline style={{ position: "absolute", inset: 0 }} onEnded={() => setTrailer(false)} />
             ) : s.trailer ? (
@@ -159,7 +159,7 @@ export default function SeriePage({ params }) {
         <button className="proBtnGray" onClick={() => setView("menu")} style={{ marginBottom: 14 }}>← Episoade</button>
         {authChecked && (!user || (!vip && !unlocked.includes(current.n))) ? (
           <div style={{ position: "relative", borderRadius: 16, overflow: "hidden" }}>
-            <img src={s.poster} alt={s.title} style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", objectPosition: "center 18%", filter: "brightness(.55)" }} />
+            <img src={s.backdrop || s.poster} alt={s.title} style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", objectPosition: "center 18%", filter: "brightness(.55)" }} />
             <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14, textAlign: "center", padding: 20 }}>
               <div style={{ fontSize: 46 }}>🔒</div>
               <div style={{ fontWeight: 900, fontSize: 22, color: "#fff" }}>{user ? "Deblochează episodul cu 30 de monede sau VIP" : "Episodul se vede doar cu cont"}</div>
