@@ -20,7 +20,7 @@ export default function LoginPage() {
 
   return (
     <main className="pro" style={{ minHeight: "100svh", display: "flex", alignItems: "center", justifyContent: "center", padding: 20, position: "relative", overflow: "hidden" }}>
-      <img src="/posters/hero.webp" alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "70% 15%", filter: "brightness(.45)" }} />
+      <img src="/auth-bg.webp" alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center", filter: "brightness(.45)" }} />
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(10,14,20,.55), rgba(10,14,20,.88))" }} />
       <form onSubmit={submit} style={{ width: "100%", maxWidth: 400, position: "relative", background: "rgba(10,14,20,.86)", backdropFilter: "blur(14px)", border: "1px solid rgba(148,163,184,.25)", boxShadow: "0 30px 80px rgba(0,0,0,.6)", borderRadius: 16, padding: 34 }}>
         <Link href="/" className="proLogo">DRAMORA</Link>
