@@ -22,12 +22,13 @@ export default function Home() {
     const c = localStorage.getItem("dramora_coins");
     if (l) setMyList(JSON.parse(l));
     if (c) setCoins(Number(c));
+    if (localStorage.getItem("serialeo_role") === "admin") setRole("admin");
     const refreshRemote = async () => {
       const u = await getUser();
       if (!u) return;
       const remote = await loadRemote(u.id);
       if (remote.coins !== null) setCoins(remote.coins);
-      setMyList(remote.myList); if (remote.role === "admin") setRole("admin");
+      setMyList(remote.myList); if (remote.role === "admin") { setRole("admin"); localStorage.setItem("serialeo_role","admin"); }
       if (remote.coins !== null) localStorage.setItem("dramora_coins", String(remote.coins));
     };
     window.addEventListener("focus", refreshRemote);
@@ -41,11 +42,11 @@ export default function Home() {
     supabase.auth.getSession().then(async ({ data }) => {
       const u = data.session?.user || null;
       setUser(u);
-      if (u) { const { data: adm } = await supabase.rpc("is_admin"); if (adm) setRole("admin"); }
+      if (u) { const { data: adm } = await supabase.rpc("is_admin"); if (adm) { setRole("admin"); localStorage.setItem("serialeo_role","admin"); } }
       if (u) {
         const remote = await loadRemote(u.id);
         if (remote.coins !== null) setCoins(remote.coins);
-        setMyList(remote.myList); if (remote.role === "admin") setRole("admin");
+        setMyList(remote.myList); if (remote.role === "admin") { setRole("admin"); localStorage.setItem("serialeo_role","admin"); }
         if (remote.coins !== null) localStorage.setItem("dramora_coins", String(remote.coins));
         localStorage.setItem("dramora_mylist", JSON.stringify(remote.myList));
       }
