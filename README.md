@@ -28,3 +28,11 @@ npm run dev
 - Video găzduit pe CDN (Mux / Cloudflare Stream) în loc de /public
 - Upload pentru creatori + moderare
 - Aplicații mobile (PWA mai întâi)
+
+## Arhitectură planificată
+- **Frontend:** Next.js pe Vercel (PWA instalabilă pe telefon)
+- **Cod:** GitHub (cont pe vipera.vipera11@gmail.com)
+- **Bază de date + Auth:** Supabase (conectat cu GitHub) — utilizatori, monede, episoade deblocate, lista mea, progres vizionare
+- **Plăți:** Stripe (pachete monede + VIP)
+- **Video:** CDN (Mux / Cloudflare Stream) când catalogul crește
+- **Aplicație mobilă:** PWA acum → Capacitor pentru App Store / Google Play
