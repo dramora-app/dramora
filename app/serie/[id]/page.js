@@ -112,7 +112,11 @@ export default function SeriePage({ params }) {
             </div>
           </div>
         ) : (
-          <video key={current.n} className="main" src={current.src} poster="/poster1.jpg" controls autoPlay playsInline />
+          <video key={current.n} className="main" src={current.src} poster="/poster1.jpg" controls autoPlay playsInline
+            onEnded={() => {
+              const next = s.episodes.find((e) => e.n === current.n + 1);
+              if (next) play(next);
+            }} />
         )}
         <h2 style={{ marginTop: 16 }}>{s.title}</h2>
         <p style={{ color: "#9a9aad", marginTop: 6 }}>
