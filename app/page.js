@@ -71,7 +71,8 @@ export default function Home() {
   return (
     <main className="pro">
       <section className="proHero">
-        <img key={hero.id} src={hero.banner || hero.poster} alt={hero.title} style={{ objectPosition: "center 18%" }} />
+        <img key={hero.id + "-bg"} className="proHeroBg" src={hero.poster} alt="" />
+        <img key={hero.id} className="proHeroPoster" src={hero.poster} alt={hero.title} />
         <div className="proHeroShade" />
         <header className="proNav">
           <div className="proLogo">DRAMORA</div>
