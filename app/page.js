@@ -27,7 +27,7 @@ export default function Home() {
       if (!u) return;
       const remote = await loadRemote(u.id);
       if (remote.coins !== null) setCoins(remote.coins);
-      setMyList(remote.myList); setRole(remote.role);
+      setMyList(remote.myList); if (remote.role === "admin") setRole("admin");
       if (remote.coins !== null) localStorage.setItem("dramora_coins", String(remote.coins));
     };
     window.addEventListener("focus", refreshRemote);
@@ -45,7 +45,7 @@ export default function Home() {
       if (u) {
         const remote = await loadRemote(u.id);
         if (remote.coins !== null) setCoins(remote.coins);
-        setMyList(remote.myList); setRole(remote.role);
+        setMyList(remote.myList); if (remote.role === "admin") setRole("admin");
         if (remote.coins !== null) localStorage.setItem("dramora_coins", String(remote.coins));
         localStorage.setItem("dramora_mylist", JSON.stringify(remote.myList));
       }
