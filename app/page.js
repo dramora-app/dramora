@@ -80,7 +80,7 @@ export default function Home() {
     <main className="pro">
       <section className="proHero">
         <img key={hero.id + "-bg"} className="proHeroBg" src={hero.poster} alt="" />
-        <img key={hero.id} className="proHeroPoster" src={hero.poster} alt={hero.title} style={{ objectPosition: `${heroSettings[hero.id]?.pos_x ?? 50}% ${heroSettings[hero.id]?.pos_y ?? 12}%`, transform: `scale(${heroSettings[hero.id]?.zoom ?? 1})` }} />
+        <img key={hero.id} className="proHeroPoster" src={hero.poster} alt={hero.title} style={{ objectPosition: "50% 12%", transform: `translate(${(50-(heroSettings[hero.id]?.pos_x ?? 50))*0.6}%, ${(12-(heroSettings[hero.id]?.pos_y ?? 12))*0.6}%) scale(${heroSettings[hero.id]?.zoom ?? 1})` }} />
         <div className="proHeroShade" />
         <header className="proNav">
           <div className="proLogo">SERIALEO</div>

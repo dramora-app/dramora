@@ -193,7 +193,7 @@ export default function AdminPage() {
           onPointerUp={() => { dragRef.current = null; }}
           style={{ position: "relative", width: "100%", aspectRatio: "16/7", overflow: "hidden", borderRadius: 14, cursor: "grab", touchAction: "none", background: "#000" }}>
           <img src={series.find((s) => s.id === heroId)?.poster} alt="" draggable={false}
-            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: `${heroPos.x}% ${heroPos.y}%`, transform: `scale(${heroPos.zoom})`, filter: "brightness(1.15)", pointerEvents: "none" }} />
+            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 12%", transform: `translate(${(50-heroPos.x)*0.6}%, ${(12-heroPos.y)*0.6}%) scale(${heroPos.zoom})`, filter: "brightness(1.15)", pointerEvents: "none" }} />
           <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg,rgba(10,14,20,.92) 28%,rgba(10,14,20,.15) 65%),linear-gradient(0deg,#0a0e14,transparent 42%)", pointerEvents: "none" }} />
           <div style={{ position: "absolute", left: 34, bottom: 30, pointerEvents: "none" }}>
             <div style={{ color: "#38bdf8", fontWeight: 900, fontSize: 12, letterSpacing: 2 }}>SERIALEO ORIGINAL</div>
@@ -201,6 +201,8 @@ export default function AdminPage() {
           </div>
         </div>
         <div style={{ display: "flex", gap: 18, flexWrap: "wrap", alignItems: "center", marginTop: 16 }}>
+          <label className="proMuted">Stânga-Dreapta <input type="range" min="0" max="100" step="1" value={heroPos.x} onChange={(e) => setHeroPos((p) => ({ ...p, x: Number(e.target.value) }))} /></label>
+          <label className="proMuted">Sus-Jos <input type="range" min="0" max="100" step="1" value={heroPos.y} onChange={(e) => setHeroPos((p) => ({ ...p, y: Number(e.target.value) }))} /></label>
           <label className="proMuted">Zoom <input type="range" min="1" max="1.8" step="0.01" value={heroPos.zoom} onChange={(e) => setHeroPos((p) => ({ ...p, zoom: Number(e.target.value) }))} /></label>
           <span className="proMuted">X {Math.round(heroPos.x)}% · Y {Math.round(heroPos.y)}% · Zoom {heroPos.zoom.toFixed(2)}</span>
           <button className="proBtnGray" onClick={() => setHeroPos({ x: 50, y: 12, zoom: 1 })}>Resetează</button>
