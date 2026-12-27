@@ -340,3 +340,27 @@ img, video { max-width: 100%; }
   .proRight { gap: 12px !important; }
   .proBtnWhite { white-space: nowrap; }
 }
+
+/* Mobil: randuri orizontale ca Netflix, nu coloana verticala */
+@media (max-width: 768px) {
+  .proThumbRow {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    gap: 12px !important;
+    padding-bottom: 10px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .proThumbRow::-webkit-scrollbar { display: none; }
+  .proThumb { flex: 0 0 132px !important; min-width: 132px !important; width: 132px !important; }
+  .proThumb img { width: 132px !important; height: 198px !important; object-fit: cover; border-radius: 10px; }
+  .proThumbTitle { font-size: 14px !important; }
+  .proTopRow {
+    display: flex !important; flex-wrap: nowrap !important;
+    overflow-x: auto !important; overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+  }
+}
