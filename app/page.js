@@ -7,7 +7,7 @@ import { getUser, signIn, signOut, loadRemote, saveListItem } from "../lib/store
 import { supabase } from "../lib/supabase";
 
 export default function Home() {
-  const hero = series[0];
+  const [heroIdx, setHeroIdx] = useState(0);
   const [myList, setMyList] = useState([]);
   const [coins, setCoins] = useState(100);
   const [toast, setToast] = useState("");
@@ -58,12 +58,20 @@ export default function Home() {
     showToast(next.includes(id) ? `„${title}” adăugată în Lista mea` : `„${title}” scoasă din Lista mea`);
   }
 
+  const top10 = [...series].sort((a, b) => (viewCounts[b.id] || 0) - (viewCounts[a.id] || 0)).slice(0, 10);
+  const hero = top10[heroIdx % top10.length] || series[0];
+
+  useEffect(() => {
+    const timer = setInterval(() => setHeroIdx((i) => i + 1), 6000);
+    return () => clearInterval(timer);
+  }, []);
+
   const saved = series.filter((s) => myList.includes(s.id));
 
   return (
     <main className="pro">
       <section className="proHero">
-        <img src={hero.banner || hero.poster} alt={hero.title} />
+        <img key={hero.id} src={hero.banner || hero.poster} alt={hero.title} style={{ objectPosition: "center 18%" }} />
         <div className="proHeroShade" />
         <header className="proNav">
           <div className="proLogo">DRAMORA</div>
@@ -84,13 +92,13 @@ export default function Home() {
           </div>
         </header>
         <div className="proInfo">
-          <div className="proKicker">DRAMORA ORIGINAL</div>
-          <h1>Soția întoarsă<br />din morți</h1>
+          <div className="proKicker">DRAMORA ORIGINAL{hero.comingSoon ? " · COMING SOON" : ""}</div>
+          <h1 key={hero.id + "-t"}>{hero.title}</h1>
           <div className="proBadges">
-            <span className="proMatch">98% pentru tine</span>
+            <span className="proMatch">#{heroIdx % 10 + 1} azi în România</span>
             <span>2026</span>
             <span className="proBox">16+</span>
-            <span>30 episoade</span>
+            <span>{hero.totalEpisodes} episoade</span>
             <span className="proBox">HD</span>
           </div>
           <p>{hero.synopsis}</p>
@@ -99,6 +107,12 @@ export default function Home() {
             <button className="proBtnGray" onClick={() => toggleList(hero.id, hero.title)}>
               {myList.includes(hero.id) ? "✓ În Lista mea" : "ⓘ Mai multe informații"}
             </button>
+          </div>
+          <div style={{ display: "flex", gap: 7, marginTop: 26 }}>
+            {top10.map((s, i) => (
+              <button key={s.id} aria-label={s.title} onClick={() => setHeroIdx(i)}
+                style={{ width: i === heroIdx % 10 ? 30 : 10, height: 5, borderRadius: 99, border: 0, cursor: "pointer", background: i === heroIdx % 10 ? "#38bdf8" : "rgba(255,255,255,.35)", transition: "all .4s" }} />
+            ))}
           </div>
         </div>
       </section>
