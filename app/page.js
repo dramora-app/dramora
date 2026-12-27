@@ -12,6 +12,7 @@ export default function Home() {
   const [coins, setCoins] = useState(null);
   const [toast, setToast] = useState("");
   const [user, setUser] = useState(null);
+  const [role, setRole] = useState("user");
   const [viewCounts, setViewCounts] = useState({});
   const topRef = React.useRef(null);
 
@@ -25,7 +26,7 @@ export default function Home() {
       if (!u) return;
       const remote = await loadRemote(u.id);
       if (remote.coins !== null) setCoins(remote.coins);
-      setMyList(remote.myList);
+      setMyList(remote.myList); setRole(remote.role);
       if (remote.coins !== null) localStorage.setItem("dramora_coins", String(remote.coins));
     };
     window.addEventListener("focus", refreshRemote);
@@ -38,7 +39,7 @@ export default function Home() {
       if (u) {
         const remote = await loadRemote(u.id);
         if (remote.coins !== null) setCoins(remote.coins);
-        setMyList(remote.myList);
+        setMyList(remote.myList); setRole(remote.role);
         if (remote.coins !== null) localStorage.setItem("dramora_coins", String(remote.coins));
         localStorage.setItem("dramora_mylist", JSON.stringify(remote.myList));
       }
@@ -84,6 +85,7 @@ export default function Home() {
           </nav>
           <div className="proRight">
             <Link href="/search">🔍</Link>
+            {role === "admin" && <Link href="/admin" className="proBtnWhite" style={{ padding: "8px 14px", fontSize: 13 }}>Admin CRM</Link>}
             <span>🪙 {coins ?? "…"}</span>
             {user ? (
               <Link href="/profile" className="proAvatar" title={user.email}>✓</Link>

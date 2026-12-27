@@ -2,9 +2,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "../../lib/supabase";
-import { getUser, signIn, signOut } from "../../lib/store";
+import { getUser, signIn, signOut, loadRemote } from "../../lib/store";
 
-const ADMIN_EMAIL = "vipera.vipera11@gmail.com";
 
 export default function AdminPage() {
   const [user, setUser] = useState(null);
@@ -26,19 +25,29 @@ export default function AdminPage() {
     if (u.error) setMsg("Eroare: " + u.error.message);
   }
 
+  const [role, setRole] = useState(null);
   useEffect(() => {
-    getUser().then((u) => {
+    getUser().then(async (u) => {
       setUser(u);
-      if (u?.email === ADMIN_EMAIL) refresh();
+      if (u) {
+        const remote = await loadRemote(u.id);
+        setRole(remote.role);
+        if (remote.role === "admin") refresh();
+      } else setRole("user");
     });
   }, []);
 
-  async function addCoins(target) {
-    const { data, error } = await supabase.rpc("admin_add_coins", { target_email: target, amount: Number(amount) });
+  async function addCoins(target, amt) {
+    const { data, error } = await supabase.rpc("admin_add_coins", { target_email: target, amount: amt ?? Number(amount) });
     setMsg(error ? "Eroare: " + error.message : `${target} are acum ${data} monede.`);
     refresh();
   }
 
+  async function removeVip(target) {
+    const { error } = await supabase.rpc("admin_remove_vip", { target_email: target });
+    setMsg(error ? "Eroare: " + error.message : `VIP scos pentru ${target}.`);
+    refresh();
+  }
   async function grantVip(target) {
     const { data, error } = await supabase.rpc("admin_grant_vip", { target_email: target, days: Number(days) });
     setMsg(error ? "Eroare: " + error.message : `VIP pentru ${target} până la ${new Date(data).toLocaleDateString("ro-RO")}.`);
@@ -61,7 +70,7 @@ export default function AdminPage() {
     );
   }
 
-  if (user.email !== ADMIN_EMAIL) {
+  if (role !== "admin") {
     return (
       <main className="pro" style={{ padding: 44 }}>
         <h1 style={{ fontSize: 34, fontWeight: 900 }}>Acces interzis</h1>
@@ -102,9 +111,11 @@ export default function AdminPage() {
           <input type="number" value={amount} onChange={(e) => setAmount(e.target.value)}
             style={{ background: "#1c1c1e", border: "1px solid #2c2c2e", color: "#fff", borderRadius: 10, padding: "12px 14px", width: 110 }} />
           <button className="proBtnWhite" onClick={() => email && addCoins(email)}>Adaugă monede</button>
+          <button className="proBtnGray" onClick={() => email && addCoins(email, -Math.abs(Number(amount)))}>Scade monede</button>
           <input type="number" value={days} onChange={(e) => setDays(e.target.value)}
             style={{ background: "#1c1c1e", border: "1px solid #2c2c2e", color: "#fff", borderRadius: 10, padding: "12px 14px", width: 90 }} />
           <button className="proBtnGray" onClick={() => email && grantVip(email)}>Oferă VIP (zile)</button>
+          <button className="proBtnGray" onClick={() => email && removeVip(email)}>Scoate VIP</button>
         </div>
         {msg && <p style={{ marginTop: 14, color: "#4ade80" }}>{msg}</p>}
       </section>
@@ -132,7 +143,9 @@ export default function AdminPage() {
                   <td style={{ padding: 10 }}>{new Date(u.created_at).toLocaleDateString("ro-RO")}</td>
                   <td style={{ padding: 10, whiteSpace: "nowrap" }}>
                     <button className="proBtnWhite" style={{ padding: "7px 13px", fontSize: 13, marginRight: 8 }} onClick={() => addCoins(u.email)}>+{amount} 🪙</button>
-                    <button className="proBtnGray" style={{ padding: "7px 13px", fontSize: 13 }} onClick={() => grantVip(u.email)}>VIP {days}z</button>
+                    <button className="proBtnGray" style={{ padding: "7px 13px", fontSize: 13, marginRight: 8 }} onClick={() => addCoins(u.email, -Math.abs(Number(amount)))}>-{amount} 🪙</button>
+                    <button className="proBtnGray" style={{ padding: "7px 13px", fontSize: 13, marginRight: 8 }} onClick={() => grantVip(u.email)}>VIP {days}z</button>
+                    <button className="proBtnGray" style={{ padding: "7px 13px", fontSize: 13 }} onClick={() => removeVip(u.email)}>Scoate VIP</button>
                   </td>
                 </tr>
               ))}
