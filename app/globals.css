@@ -87,3 +87,21 @@ nav a.active { font-weight: 700; color: #fff; }
 .continueCard p { color: #bcbcbc; font-size: 13px; margin-top: 8px; }
 .price.featured { border-color: #e50914; }
 @media (max-width: 700px) { nav { display: none; } .billboard { min-height: 78vh; } }
+
+/* Dramora identity v2 — distinct from Netflix */
+body { background: #0d0a14; }
+.logo { color: #fff; }
+.logo::after { content: "."; color: #a855f7; }
+.billboard { min-height: 86vh; }
+.original { color: #c084fc; }
+.match { color: #f5c518; }
+.btnWhite { background: linear-gradient(135deg, #a855f7, #ec4899); color: #fff; border-radius: 999px; }
+.btnWhite:hover { opacity: .88; background: linear-gradient(135deg, #a855f7, #ec4899); }
+.btnGray { border-radius: 999px; }
+.avatar { background: linear-gradient(135deg, #a855f7, #ec4899); border-radius: 50%; }
+.topNum { -webkit-text-stroke: 4px #a855f7; }
+.progress div { background: linear-gradient(90deg, #a855f7, #ec4899); }
+.price.featured { border-color: #a855f7; }
+.btn { background: linear-gradient(135deg, #a855f7, #ec4899); }
+.row { margin-top: 8px; }
+.billboardInfo { padding-bottom: 56px; }
