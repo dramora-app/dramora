@@ -243,3 +243,54 @@ body { background: #0d0a14; }
   .feedSection { padding: 28px 16px; }
   .feedInfo { right: 76px; padding: 18px; }
 }
+
+/* Dramora v5 — profesional, modern, gen Netflix (identitate proprie albastru) */
+.pro { background: #0a0e14; color: #fff; font-family: system-ui, sans-serif; min-height: 100vh; }
+.proHero { position: relative; height: 92svh; max-height: 860px; overflow: hidden; }
+.proHero > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.proHeroShade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,14,20,.92) 28%, rgba(10,14,20,.15) 65%), linear-gradient(0deg, #0a0e14, transparent 42%); }
+.proNav { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 34px; padding: 20px 44px; z-index: 3; }
+.proLogo { font-size: 26px; font-weight: 900; letter-spacing: -1px; }
+.proLinks { display: flex; gap: 22px; font-size: 14px; }
+.proLinks a { color: #e2e8f0; }
+.proLinks a.active { color: #fff; font-weight: 700; }
+.proRight { margin-left: auto; display: flex; gap: 20px; align-items: center; }
+.proAvatar { width: 32px; height: 32px; border-radius: 6px; background: linear-gradient(135deg, #0ea5e9, #2563eb); display: flex; align-items: center; justify-content: center; font-weight: 900; }
+.proInfo { position: absolute; left: 44px; bottom: 64px; max-width: 540px; z-index: 3; }
+.proKicker { font-size: 12px; font-weight: 800; letter-spacing: 3px; color: #38bdf8; }
+.proInfo h1 { font-size: clamp(38px, 5.5vw, 60px); font-weight: 900; line-height: 1.04; letter-spacing: -1.5px; margin-top: 12px; }
+.proBadges { display: flex; gap: 12px; align-items: center; margin-top: 16px; font-size: 14px; flex-wrap: wrap; }
+.proMatch { color: #4ade80; font-weight: 800; }
+.proBox { border: 1px solid #64748b; padding: 1px 7px; border-radius: 3px; font-size: 12px; }
+.proInfo p { font-size: 16px; line-height: 1.55; color: #e2e8f0; margin-top: 13px; }
+.proBtns { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+.proBtnWhite { background: #fff; color: #000; font-weight: 800; font-size: 16px; padding: 12px 30px; border-radius: 6px; border: 0; cursor: pointer; }
+.proBtnWhite:hover { background: rgba(255,255,255,.78); }
+.proBtnGray { background: rgba(100,116,139,.55); color: #fff; font-weight: 700; font-size: 16px; padding: 12px 26px; border-radius: 6px; border: 0; cursor: pointer; }
+.proBtnGray:hover { background: rgba(100,116,139,.35); }
+.proRow { padding: 8px 44px 6px; }
+.proRow h2 { font-size: 20px; font-weight: 800; margin: 18px 0 13px; }
+.proTopRow { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; }
+.proTopItem { display: flex; align-items: flex-end; flex: 0 0 auto; }
+.proTopNum { font-size: 150px; font-weight: 900; line-height: .78; color: #0a0e14; -webkit-text-stroke: 4px #475569; }
+.proTopItem img { width: 110px; height: 165px; object-fit: cover; border-radius: 6px; margin-left: -18px; display: block; }
+.proThumbRow { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px 8px; }
+.proThumb img { width: 100%; height: 135px; object-fit: cover; border-radius: 6px; display: block; transition: transform .25s ease; }
+.proThumb:hover img { transform: scale(1.05); }
+.proThumbTitle { font-weight: 700; font-size: 14px; margin-top: 8px; }
+.proMuted { color: #94a3b8; font-size: 13px; margin-top: 3px; }
+.proContinue { display: block; width: 270px; }
+.proContinue img { width: 100%; height: 152px; object-fit: cover; border-radius: 6px; display: block; }
+.proProgress { height: 4px; background: #334155; }
+.proProgress div { height: 4px; background: #0ea5e9; }
+.proSection { padding: 26px 44px 6px; }
+.proSection h2 { font-size: 20px; font-weight: 800; margin-bottom: 14px; }
+.proFooter { padding: 44px; color: #94a3b8; font-size: 13px; line-height: 1.7; }
+@media (max-width: 760px) {
+  .proNav { padding: 16px; gap: 16px; }
+  .proLinks { display: none; }
+  .proInfo { left: 16px; right: 16px; bottom: 44px; }
+  .proRow, .proSection { padding-left: 16px; padding-right: 16px; }
+  .proFooter { padding: 30px 16px 90px; }
+  .proHero { height: 82svh; }
+}
