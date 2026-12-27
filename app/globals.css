@@ -384,3 +384,12 @@ img, video { max-width: 100%; }
   .proHeroPoster { width:100% !important; height:100% !important; right:0 !important; transform:none !important; -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 92%); mask-image:linear-gradient(180deg,#000 55%,transparent 92%); }
   .proHeroShade { background:linear-gradient(180deg,rgba(10,14,20,.1),rgba(10,14,20,.35) 45%,#0a0e14 84%) !important; }
 }
+
+/* Hero revert: ca prima data, full cover */
+.proHeroBg { display:none !important; }
+.proHeroPoster { position:absolute !important; inset:0 !important; right:auto !important; top:0 !important; transform:none !important; width:100% !important; height:100% !important; aspect-ratio:auto !important; object-fit:cover !important; object-position:center 12% !important; border-radius:0 !important; box-shadow:none !important; filter:brightness(1.15) saturate(1.06) !important; -webkit-mask-image:none !important; mask-image:none !important; }
+.proHeroShade { background:linear-gradient(90deg,rgba(10,14,20,.92) 28%,rgba(10,14,20,.15) 65%),linear-gradient(0deg,#0a0e14,transparent 42%) !important; }
+@media (max-width:768px){
+  .proHeroPoster { object-position:center 10% !important; }
+  .proHeroShade { background:linear-gradient(180deg,rgba(10,14,20,.25),rgba(10,14,20,.55) 55%,#0a0e14) !important; }
+}
