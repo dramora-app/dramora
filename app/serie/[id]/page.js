@@ -8,37 +8,7 @@ import { supabase } from "../../../lib/supabase";
 export default function SeriePage({ params }) {
   const { id } = use(params);
   const s = series.find((x) => x.id === id) || series[0];
-  if (s.comingSoon) {
-    return (
-      <main className="pro">
-        <header className="proNav" style={{ position: "static" }}>
-          <a href="/" className="proLogo">SERIALEO</a>
-          <nav className="proLinks"><a href="/">Acasă</a><a href="/search">Caută</a><a href="/profile">Profil</a></nav>
-        </header>
-        <section className="proSection" style={{ display: "flex", gap: 34, flexWrap: "wrap", alignItems: "flex-start" }}>
-          <img src={s.poster} alt={s.title} style={{ width: 300, maxWidth: "86vw", aspectRatio: "2/3", objectFit: "cover", objectPosition: "center 15%", borderRadius: 16 }} />
-          <div style={{ maxWidth: 560 }}>
-            <span style={{ background: "#0ea5e9", color: "#fff", fontWeight: 900, fontSize: 12, letterSpacing: 1, padding: "6px 12px", borderRadius: 6 }}>COMING SOON</span>
-            <h1 style={{ fontSize: 42, fontWeight: 900, marginTop: 18, lineHeight: 1.1 }}>{s.title}</h1>
-            <p className="proMuted" style={{ marginTop: 10 }}>{s.genre} · {s.totalEpisodes} episoade · 16+</p>
-            <p style={{ fontSize: 18, lineHeight: 1.6, marginTop: 18 }}>{s.synopsis}</p>
-            <p className="proMuted" style={{ marginTop: 16 }}>90 de monede cadou după verificarea contului cu codul primit pe email — primele 3 episoade la un serial la alegere.</p>
-            {s.trailer && (
-              <div style={{ marginTop: 22 }}>
-                <h3 style={{ fontWeight: 900, fontSize: 20, marginBottom: 12 }}>Trailer</h3>
-                <video src={s.trailer} poster={s.poster} controls playsInline style={{ width: 300, maxWidth: "86vw", aspectRatio: "9/16", objectFit: "cover", borderRadius: 16, background: "#000" }} />
-              </div>
-            )}
-            <div style={{ display: "flex", gap: 12, marginTop: 26, flexWrap: "wrap" }}>
-              <a href="/register" className="proBtnWhite">🔔 Anunță-mă la lansare</a>
-              <a href="/" className="proBtnGray">← Înapoi la catalog</a>
-            </div>
-          </div>
-        </section>
-      </main>
-    );
-  }
-  const [current, setCurrent] = useState(s.episodes[0]);
+  const [current, setCurrent] = useState(s.episodes[0] || null);
   const [coins, setCoins] = useState(null);
   const [unlocked, setUnlocked] = useState([]);
   const [liked, setLiked] = useState(false);
@@ -123,14 +93,18 @@ export default function SeriePage({ params }) {
         <div className="playerWrap">
           <div style={{ position: "relative", borderRadius: 16, overflow: "hidden" }}>
             <img src={s.poster} alt={s.title} style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", objectPosition: "center 18%", filter: "brightness(.75)" }} />
-            {trailer ? (
+            {trailer && s.trailer ? (
               <video className="main" src={s.trailer} controls autoPlay playsInline style={{ position: "absolute", inset: 0 }} onEnded={() => setTrailer(false)} />
-            ) : (
+            ) : s.trailer ? (
             <button onClick={() => setTrailer(true)} style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, background: "transparent", border: 0, color: "#fff", cursor: "pointer" }}>
               <span style={{ width: 76, height: 76, borderRadius: 99, background: "rgba(255,255,255,.92)", color: "#000", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 30 }}>▶</span>
               <span style={{ fontWeight: 900, fontSize: 18 }}>Trailer</span>
               <span style={{ color: "#e2e8f0", fontSize: 14 }}>Gratuit pentru toată lumea</span>
             </button>
+            ) : (
+            <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <span style={{ background: "#0ea5e9", color: "#fff", fontWeight: 900, fontSize: 14, letterSpacing: 1, padding: "8px 16px", borderRadius: 8 }}>COMING SOON</span>
+            </div>
             )}
           </div>
           <h1 style={{ fontSize: 36, fontWeight: 900, marginTop: 22, lineHeight: 1.1 }}>{s.title}</h1>
