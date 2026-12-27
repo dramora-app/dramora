@@ -331,3 +331,12 @@ img, video { max-width: 100%; }
   .proInfo h1 { font-size: 32px !important; }
   .v3Pricing { grid-template-columns: 1fr !important; }
 }
+
+@media (max-width: 768px) {
+  .proHero > img { object-position: 68% 12% !important; }
+  .proHeroShade { background: linear-gradient(180deg, rgba(10,14,20,.25), rgba(10,14,20,.55) 55%, #0a0e14) !important; }
+  .proTopRow { gap: 6px !important; padding-bottom: 8px; }
+  .proTopItem { min-width: 150px !important; }
+  .proRight { gap: 12px !important; }
+  .proBtnWhite { white-space: nowrap; }
+}
