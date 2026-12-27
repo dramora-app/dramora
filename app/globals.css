@@ -303,3 +303,31 @@ body { background: #0d0a14; }
 /* Fara bare de scroll vizibile */
 .proTopRow, .proThumbRow, .v3Row { scrollbar-width: none; -ms-overflow-style: none; }
 .proTopRow::-webkit-scrollbar, .proThumbRow::-webkit-scrollbar, .v3Row::-webkit-scrollbar { display: none; }
+
+/* Mobile fix complet */
+html, body { overflow-x: hidden; max-width: 100vw; }
+img, video { max-width: 100%; }
+@media (max-width: 768px) {
+  .proNav { padding: 14px 16px !important; gap: 12px; }
+  .proLinks { display: none !important; }
+  .proLogo { font-size: 22px !important; }
+  .proHero { min-height: 78svh !important; }
+  .proInfo { padding: 0 18px 34px !important; max-width: 100% !important; }
+  .proInfo h1 { font-size: 38px !important; line-height: 1.05 !important; }
+  .proInfo p { font-size: 15px !important; }
+  .proBtns { flex-wrap: wrap; }
+  .proRow, .proSection { padding-left: 16px !important; padding-right: 16px !important; }
+  .proRow h2, .proSection h2 { font-size: 21px !important; }
+  .proTopItem img { width: 118px !important; height: 176px !important; }
+  .proTopNum { font-size: 110px !important; }
+  .proThumb { min-width: 148px !important; width: 148px !important; }
+  .proThumb img { height: 210px !important; }
+  .v3Pricing { grid-template-columns: 1fr 1fr !important; }
+  .playerWrap, .epSheet { padding-left: 14px !important; padding-right: 14px !important; }
+  .epGrid { grid-template-columns: repeat(5, 1fr) !important; }
+  table { font-size: 12px !important; }
+}
+@media (max-width: 420px) {
+  .proInfo h1 { font-size: 32px !important; }
+  .v3Pricing { grid-template-columns: 1fr !important; }
+}
