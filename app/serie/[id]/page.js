@@ -64,16 +64,26 @@ export default function SeriePage({ params }) {
           <button onClick={() => { navigator.clipboard?.writeText(window.location.href); showToast("Link copiat! Trimite-l prietenilor."); }}>↗ Distribuie</button>
         </div>
 
-        <h3 style={{ marginTop: 22 }}>Episoade ({s.totalEpisodes})</h3>
-        <div className="epList">
-          {s.episodes.map((ep) => (
-            <button key={ep.n} className={`ep ${current.n === ep.n ? "active" : ""}`} onClick={() => play(ep)}>
-              <span className="num">{ep.n}</span>
-              <span>{ep.title}</span>
-              <span className="dur">{ep.duration}</span>
-              {ep.free || unlocked.includes(ep.n) ? <span className="free">▶ GRATIS</span> : <span className="lock">🔒 {ep.coins} 🪙</span>}
-            </button>
-          ))}
+        <div className="epSheet">
+          <div className="epSheetHead">
+            <img src={s.poster} alt="" />
+            <div>
+              <div className="epSheetTitle">{s.title}</div>
+              <div className="v3Muted">{s.totalEpisodes} episoade · Primele 3 gratis</div>
+            </div>
+          </div>
+          <div className="epRanges"><span className="active">1–30</span><span>31–50</span></div>
+          <div className="epGrid">
+            {Array.from({ length: s.totalEpisodes }, (_, i) => {
+              const ep = s.episodes.find((e) => e.n === i + 1) || { n: i + 1, title: "În curând", duration: "1:00", coins: 30 };
+              const open = ep.free || unlocked.includes(ep.n);
+              return (
+                <button key={ep.n} className={`epCell ${current.n === ep.n ? "active" : ""}`} onClick={() => play(ep)} title={ep.title}>
+                  {open ? ep.n : `🔒 ${ep.n}`}
+                </button>
+              );
+            })}
+          </div>
         </div>
         <p style={{ color: "#9a9aad", marginTop: 14, fontSize: 14 }}>
           Episoadele 11–30 apar zilnic. Activează notificările ca să nu pierzi niciun cliffhanger.

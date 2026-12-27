@@ -105,3 +105,78 @@ body { background: #0d0a14; }
 .btn { background: linear-gradient(135deg, #a855f7, #ec4899); }
 .row { margin-top: 8px; }
 .billboardInfo { padding-bottom: 56px; }
+
+/* Dramora v3 — ReelShort x Netflix, identitate proprie negru+auriu */
+.v3 { background: #000; color: #fff; font-family: system-ui, sans-serif; min-height: 100vh; }
+.v3Header { display: flex; align-items: center; gap: 26px; padding: 18px 40px; position: static; border: 0; background: #000; backdrop-filter: none; }
+.v3Brand { display: flex; align-items: center; gap: 12px; }
+.v3Mark { width: 40px; height: 40px; border-radius: 11px; background: linear-gradient(135deg, #c9a35c, #8a6a2f); display: flex; align-items: center; justify-content: center; font-family: Georgia, serif; font-size: 22px; font-weight: 700; color: #0b0908; }
+.v3Wordmark { font-size: 15px; font-weight: 800; letter-spacing: 4px; }
+.v3Search { flex: 1; max-width: 420px; background: #1c1c1e; border-radius: 12px; padding: 11px 16px; color: #8e8e93; font-size: 14px; }
+.v3Nav { display: flex; gap: 26px; font-size: 14px; margin-left: auto; }
+.v3Nav a { color: #d8cfc0; }
+.v3Nav a.active { color: #fff; font-weight: 700; }
+.v3Vip { background: #1c1c1e; border: 1px solid #c9a35c; color: #e8d5ae; border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 800; white-space: nowrap; }
+.v3Tabs { display: none; }
+.v3Hero { padding: 6px 40px 0; }
+.v3Hero img { width: 100%; height: 340px; object-fit: cover; border-radius: 14px; display: block; }
+.v3HeroText { padding: 26px 0 4px; max-width: 640px; }
+.v3Kicker { font-size: 11px; letter-spacing: 4px; color: #c9a35c; }
+.v3HeroText h1 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(36px, 5vw, 52px); line-height: 1.1; margin-top: 12px; }
+.v3HeroText h1 em { color: #e8d5ae; }
+.v3HeroText p { font-size: 15px; line-height: 1.65; color: #c7c7cc; margin-top: 14px; }
+.v3HeroBtns { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 22px; }
+.v3BtnPrimary { background: #f5efe6; color: #0b0908; font-weight: 700; font-size: 15px; padding: 13px 30px; border-radius: 999px; border: 0; cursor: pointer; display: inline-block; }
+.v3BtnGhost { border: 1px solid rgba(255,255,255,.4); color: #fff; font-weight: 600; font-size: 15px; padding: 13px 24px; border-radius: 999px; display: inline-block; }
+.v3Meta, .v3Muted { color: #8e8e93; font-size: 13px; }
+.v3Section { padding: 28px 40px 6px; }
+.v3Section h2 { font-size: 20px; font-weight: 900; margin-bottom: 16px; }
+.v3Continue { display: flex; gap: 14px; align-items: center; background: #141414; border-radius: 14px; padding: 12px; max-width: 620px; }
+.v3Continue img { width: 54px; height: 76px; object-fit: cover; border-radius: 8px; display: block; }
+.v3ContinueInfo { flex: 1; min-width: 0; }
+.v3ContinueTitle { font-weight: 800; font-size: 15px; margin-bottom: 4px; }
+.v3Progress { height: 4px; background: #2c2c2e; border-radius: 99px; margin-top: 10px; }
+.v3Progress div { height: 4px; background: #c9a35c; border-radius: 99px; }
+.v3Play { width: 44px; height: 44px; border-radius: 50%; background: #f5efe6; color: #000; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.v3Grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 22px 14px; }
+.v3Card img { width: 100%; height: 250px; object-fit: cover; border-radius: 10px; display: block; }
+.v3CardTitle { font-weight: 700; font-size: 15px; line-height: 1.35; margin-top: 10px; }
+.v3Card .v3Muted { margin-top: 3px; }
+.v3Pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 16px; max-width: 860px; }
+.v3Price { background: #141414; border: 1px solid #2c2c2e; border-radius: 14px; padding: 22px; text-align: center; }
+.v3Price.featured { border-color: #c9a35c; }
+.v3Big { font-size: 26px; font-weight: 900; margin-bottom: 6px; }
+.v3Price .v3BtnPrimary { margin-top: 16px; }
+.v3Footer { padding: 36px 40px 90px; color: #8e8e93; font-size: 13px; }
+.v3BottomNav { display: none; }
+@media (max-width: 760px) {
+  .v3Header { padding: 16px; gap: 10px; }
+  .v3Wordmark, .v3Nav { display: none; }
+  .v3Search { max-width: none; }
+  .v3Tabs { display: flex; gap: 22px; padding: 6px 16px 0; font-size: 17px; align-items: baseline; }
+  .v3Tabs span { color: #8e8e93; font-weight: 700; }
+  .v3Tabs span.active { color: #fff; font-weight: 900; border-bottom: 3px solid #c9a35c; padding-bottom: 6px; }
+  .v3Hero { padding: 16px 16px 0; }
+  .v3Hero img { height: 220px; }
+  .v3Section { padding: 24px 16px 4px; }
+  .v3Grid { grid-template-columns: repeat(3, 1fr); gap: 16px 10px; }
+  .v3Card img { height: 150px; }
+  .v3CardTitle { font-size: 13px; }
+  .v3Footer { padding: 30px 16px 100px; }
+  .v3BottomNav { display: flex; justify-content: space-around; position: fixed; left: 0; right: 0; bottom: 0; background: rgba(10,10,10,.96); border-top: 1px solid #1c1c1e; padding: 10px 6px 16px; z-index: 50; }
+  .v3BottomNav a { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: #8e8e93; }
+  .v3BottomNav a span { font-size: 20px; }
+  .v3BottomNav a.active { color: #fff; }
+}
+
+/* Episode sheet (stil ReelShort, identitate Dramora) */
+.epSheet { background: #141414; border-radius: 18px; padding: 20px; margin-top: 26px; }
+.epSheetHead { display: flex; gap: 14px; align-items: center; }
+.epSheetHead img { width: 56px; height: 78px; object-fit: cover; border-radius: 8px; display: block; }
+.epSheetTitle { font-weight: 800; font-size: 18px; line-height: 1.3; margin-bottom: 4px; }
+.epRanges { display: flex; gap: 22px; margin-top: 20px; font-size: 15px; color: #8e8e93; }
+.epRanges .active { color: #fff; font-weight: 900; }
+.epGrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
+.epCell { background: #2c2c2e; color: #fff; border: 1px solid transparent; border-radius: 10px; padding: 15px 0; font-size: 15px; cursor: pointer; }
+.epCell:hover { background: #3a3a3c; }
+.epCell.active { background: #3a2f1a; border-color: #c9a35c; font-weight: 800; }
