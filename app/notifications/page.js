@@ -5,7 +5,7 @@ import { series } from "../../lib/data";
 export default function NotificationsPage() {
   const items = [
     { icon: "🎬", title: "Episod nou", text: `„${series[0].title}” — episodul 1 e disponibil gratuit.`, when: "azi" },
-    { icon: "🪙", title: "90 de monede gratis", text: "Conturile noi primesc 90 de monede la înscriere.", when: "azi" },
+    { icon: "🪙", title: "90 de monede gratis", text: "Conturile noi primesc 90 de monede după verificarea cu codul primit pe email.", when: "azi" },
     { icon: "🔥", title: "În curând", text: "„Miliardarul și menajera” și „Sora mea mi-a furat viața” ajung pe Serialeo.", when: "săptămâna asta" },
   ];
   return (

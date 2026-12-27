@@ -121,7 +121,7 @@ export default function SeriePage({ params }) {
             <button onClick={() => { navigator.clipboard?.writeText(window.location.href); showToast("Link copiat! Trimite-l prietenilor."); }}>↗ Distribuie</button>
           </div>
           <h2 style={{ marginTop: 30, fontSize: 24, fontWeight: 900 }}>Sezonul 1</h2>
-          <p style={{ color: "#9a9aad", marginTop: 6 }}>90 de monede cadou la înscriere · 30 de monede/episod · VIP nelimitat</p>
+          <p style={{ color: "#9a9aad", marginTop: 6 }}>90 de monede cadou după verificarea contului cu codul primit pe email · 30 de monede/episod · VIP nelimitat</p>
           <div style={{ display: "flex", gap: 10, marginTop: 18, flexWrap: "wrap" }}>
             {[0, 1, 2].map((r) => (
               <button key={r} onClick={() => setRange(r)} className={range === r ? "proBtnWhite" : "proBtnGray"}>{r * 10 + 1}–{Math.min(s.totalEpisodes, r * 10 + 10)}</button>
@@ -153,7 +153,7 @@ export default function SeriePage({ params }) {
             <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14, textAlign: "center", padding: 20 }}>
               <div style={{ fontSize: 46 }}>🔒</div>
               <div style={{ fontWeight: 900, fontSize: 22, color: "#fff" }}>{user ? "Deblochează episodul cu 30 de monede sau VIP" : "Episodul se vede doar cu cont"}</div>
-              <div style={{ color: "#e2e8f0" }}>{user ? `Ai ${coins ?? "…"} monede. Alege episodul din grilă ca să-l deblochezi.` : "Creează cont gratis și primești 90 de monede — primele 3 episoade cadou."}</div>
+              <div style={{ color: "#e2e8f0" }}>{user ? `Ai ${coins ?? "…"} monede. Alege episodul din grilă ca să-l deblochezi.` : "Creează cont gratis și primești 90 de monede după verificarea contului cu codul primit pe email — primele 3 episoade cadou."}</div>
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
                 {user ? (
                   <button className="proBtnWhite" onClick={() => play(current)}>🔓 Deblochează cu 30 de monede</button>

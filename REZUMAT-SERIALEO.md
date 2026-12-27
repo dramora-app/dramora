@@ -55,3 +55,6 @@ Platformă proprie de mini-serii verticale (60–70 secunde/episod), competitor 
 - Plăți Stripe pentru monede/VIP (până atunci acordări manuale din admin).
 - Episoade noi publicate pe măsură ce se produc; marcate disponibile în DB.
 - Aplicație mobilă: PWA acum, Capacitor pentru App Store/Google Play mai târziu.
+
+## Actualizare 2026-12-28
+Cele 90 de monede se primesc DOAR după verificarea contului cu codul primit pe email. Verificarea emailului se configurează după (acum e dezactivată în Supabase; la configurare: activare Confirm email + bonusul acordat la confirmare, nu la înscriere).
