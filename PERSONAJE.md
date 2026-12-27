@@ -46,3 +46,7 @@ Primele 3 episoade sunt gratuite și TREBUIE să prindă spectatorul de ecran: i
 
 ## Standard de regie și scenariu (Cristian, 2026-12-27)
 Muse scrie scenariile ca cel mai bun regizor de micro-drame: fiecare episod are hook în primele 3 secunde, conflict în fiecare scenă, răsturnare la mijloc, cliffhanger la final. Dialog scurt, tăios, memorabil. Nicio scenă fără miză. Emoție maximă: trădare, secret, răzbunare, iubire interzisă.
+
+## Acțiune și răsturnări (Cristian, 2026-12-27)
+Serialele trebuie să aibă multă acțiune: secvențe care te țin cu sufletul la gură, răsturnări de situație constante. Nu doar dialog în camere — urmăriri, confruntări, pericole, dezvăluiri șocante, momente de viață și de moarte. Fiecare episod: cel puțin o răsturnare majoră.
+Plan producție: Cristian plătește tokeni pe alt cont Muse, îl conectează, iar Muse îi dă acelui cont scenariile exacte de produs.
