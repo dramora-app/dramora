@@ -50,3 +50,6 @@ Muse scrie scenariile ca cel mai bun regizor de micro-drame: fiecare episod are 
 ## Acțiune și răsturnări (Cristian, 2026-12-27)
 Serialele trebuie să aibă multă acțiune: secvențe care te țin cu sufletul la gură, răsturnări de situație constante. Nu doar dialog în camere — urmăriri, confruntări, pericole, dezvăluiri șocante, momente de viață și de moarte. Fiecare episod: cel puțin o răsturnare majoră.
 Plan producție: Cristian plătește tokeni pe alt cont Muse, îl conectează, iar Muse îi dă acelui cont scenariile exacte de produs.
+
+## Număr episoade (Cristian, 2026-12-27)
+Nu toate serialele au 30 de episoade. Unele au mai multe. Minim 30 de episoade per serial.

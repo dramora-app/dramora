@@ -98,7 +98,7 @@ export default function Home() {
             <span className="proMatch">#{heroIdx % 10 + 1} azi în România</span>
             <span>2026</span>
             <span className="proBox">16+</span>
-            <span>{hero.totalEpisodes} episoade</span>
+            <span>{hero.totalEpisodes}+ episoade</span>
             <span className="proBox">HD</span>
           </div>
           <p>{hero.synopsis}</p>
