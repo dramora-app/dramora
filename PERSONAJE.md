@@ -40,3 +40,6 @@ publicul se atașează de aceleași fețe (ca o trupă de teatru).
 3. Aceleași voci TTS per personaj în toate serialele.
 4. Decorurile se refolosesc: hotel de lux, penthouse, vilă, spital.
 5. Personajele noi sunt binevenite; dacă revin des, intră în trupă cu referință proprie.
+
+## Regula de aur a episoadelor gratuite (Cristian, 2026-12-27)
+Primele 3 episoade sunt gratuite și TREBUIE să prindă spectatorul de ecran: intrigă maximă, totul la cele mai înalte culmi. Episodul 1 = șoc imediat (hook în primele 3 secunde). Episodul 2 = secretul care răstoarnă tot. Episodul 3 = cliffhanger imposibil de lăsat, care forțează plata monedelor pentru episodul 4. Niciun episod gratuit de umplutură.
