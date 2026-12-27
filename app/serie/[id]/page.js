@@ -42,6 +42,8 @@ export default function SeriePage({ params }) {
   const [vip, setVip] = useState(false);
   const [authChecked, setAuthChecked] = useState(false);
   const [view, setView] = useState("menu");
+  const [range, setRange] = useState(0);
+  const [trailer, setTrailer] = useState(false);
 
   useEffect(() => {
     supabase.rpc("increment_view", { sid: s.id });
@@ -100,10 +102,15 @@ export default function SeriePage({ params }) {
         <div className="playerWrap">
           <div style={{ position: "relative", borderRadius: 16, overflow: "hidden" }}>
             <img src={s.poster} alt={s.title} style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", objectPosition: "center 18%", filter: "brightness(.75)" }} />
-            <button onClick={() => play(s.episodes[0])} style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, background: "transparent", border: 0, color: "#fff", cursor: "pointer" }}>
+            {trailer ? (
+              <video className="main" src="/videos/trailer-sotia.mp4" controls autoPlay playsInline style={{ position: "absolute", inset: 0 }} onEnded={() => setTrailer(false)} />
+            ) : (
+            <button onClick={() => setTrailer(true)} style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, background: "transparent", border: 0, color: "#fff", cursor: "pointer" }}>
               <span style={{ width: 76, height: 76, borderRadius: 99, background: "rgba(255,255,255,.92)", color: "#000", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 30 }}>▶</span>
-              <span style={{ fontWeight: 900, fontSize: 18 }}>Trailer · Episodul 1</span>
+              <span style={{ fontWeight: 900, fontSize: 18 }}>Trailer</span>
+              <span style={{ color: "#e2e8f0", fontSize: 14 }}>Gratuit pentru toată lumea</span>
             </button>
+            )}
           </div>
           <h1 style={{ fontSize: 36, fontWeight: 900, marginTop: 22, lineHeight: 1.1 }}>{s.title}</h1>
           <p style={{ color: "#9a9aad", marginTop: 8 }}>{s.genre} · 2026 · 16+ · {s.totalEpisodes} episoade · HD</p>
@@ -115,8 +122,13 @@ export default function SeriePage({ params }) {
           </div>
           <h2 style={{ marginTop: 30, fontSize: 24, fontWeight: 900 }}>Sezonul 1</h2>
           <p style={{ color: "#9a9aad", marginTop: 6 }}>90 de monede cadou la înscriere · 30 de monede/episod · VIP nelimitat</p>
+          <div style={{ display: "flex", gap: 10, marginTop: 18, flexWrap: "wrap" }}>
+            {[0, 1, 2].map((r) => (
+              <button key={r} onClick={() => setRange(r)} className={range === r ? "proBtnWhite" : "proBtnGray"}>{r * 10 + 1}–{Math.min(s.totalEpisodes, r * 10 + 10)}</button>
+            ))}
+          </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 18 }}>
-            {Array.from({ length: s.totalEpisodes }, (_, i) => {
+            {Array.from({ length: Math.min(10, s.totalEpisodes - range * 10) }, (_, k) => { const i = range * 10 + k;
               const ep = s.episodes.find((e) => e.n === i + 1) || { n: i + 1, title: "În curând", duration: "1:00", coins: 30 };
               const open = !!user && (vip || unlocked.includes(ep.n));
               return (
