@@ -13,6 +13,7 @@ export default function SeriePage({ params }) {
   const [saved, setSaved] = useState(false);
   const [toast, setToast] = useState("");
   const [user, setUser] = useState(null);
+  const [vip, setVip] = useState(false);
 
   useEffect(() => {
     const c = localStorage.getItem("dramora_coins");
@@ -24,6 +25,7 @@ export default function SeriePage({ params }) {
       if (usr) {
         const remote = await loadRemote(usr.id);
         setCoins(remote.coins);
+        setVip(!!remote.vipUntil && new Date(remote.vipUntil) > new Date());
         const mine = remote.unlocked.filter((k) => k.startsWith(s.id + ":")).map((k) => Number(k.split(":")[1]));
         setUnlocked(mine);
         localStorage.setItem("dramora_coins", String(remote.coins));
@@ -38,7 +40,7 @@ export default function SeriePage({ params }) {
   }
 
   function play(ep) {
-    if (ep.free || unlocked.includes(ep.n)) {
+    if (vip || ep.free || unlocked.includes(ep.n)) {
       setCurrent(ep);
       if (!ep.src) showToast(`Episodul ${ep.n} se filmează acum. Revino mâine!`);
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -91,7 +93,7 @@ export default function SeriePage({ params }) {
           <div className="epGrid">
             {Array.from({ length: s.totalEpisodes }, (_, i) => {
               const ep = s.episodes.find((e) => e.n === i + 1) || { n: i + 1, title: "În curând", duration: "1:00", coins: 30 };
-              const open = ep.free || unlocked.includes(ep.n);
+              const open = vip || ep.free || unlocked.includes(ep.n);
               return (
                 <button key={ep.n} className={`epCell ${current.n === ep.n ? "active" : ""}`} onClick={() => play(ep)} title={ep.title}>
                   {open ? ep.n : `🔒 ${ep.n}`}
