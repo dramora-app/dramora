@@ -16,6 +16,16 @@ export default function Home() {
     const c = localStorage.getItem("dramora_coins");
     if (l) setMyList(JSON.parse(l));
     if (c) setCoins(Number(c));
+    const refreshRemote = async () => {
+      const u = await getUser();
+      if (!u) return;
+      const remote = await loadRemote(u.id);
+      setCoins(remote.coins);
+      setMyList(remote.myList);
+      localStorage.setItem("dramora_coins", String(remote.coins));
+    };
+    window.addEventListener("focus", refreshRemote);
+    document.addEventListener("visibilitychange", refreshRemote);
     getUser().then(async (u) => {
       setUser(u);
       if (u) {
