@@ -3,6 +3,7 @@
 ## REGULI DE PRODUCȚIE (pentru Muse-ul care produce video)
 - Format: vertical 9:16, 60–70 secunde/episod, calitate maximă.
 - Pronunție română PERFECTĂ, nativă, dicție clară, fiecare cuvânt articulat. Fără accent străin.
+- RITM DE VORBIRE: puțin mai rapid decât normal, alert și energic, ca în micro-dramele profesionale. Fără pauze lungi între replici, fără vorbire lentă sau teatrală. Replicile se succed rapid, tensiunea nu cade niciodată. Claritatea pronunției rămâne 100% chiar și la ritm rapid.
 - Subtitrări mari, română cu diacritice corecte, sincronizate cu vocea.
 - FĂRĂ text de final ("Episodul următor mâine" etc.). Episodul se termină direct pe cliffhanger, pe fața personajului.
 - Personaje CONSTANTE în toate episoadele (aceleași fețe, aceleași voci):
