@@ -17,7 +17,7 @@ export default function SearchPage() {
   return (
     <main className="pro">
       <header className="proNav" style={{ position: "static" }}>
-        <Link href="/" className="proLogo">DRAMORA</Link>
+        <Link href="/" className="proLogo">SERIALEO</Link>
         <nav className="proLinks"><Link href="/">Acasă</Link><Link href="/search" className="active">Caută</Link><Link href="/profile">Profil</Link></nav>
       </header>
       <section className="proSection">

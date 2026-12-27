@@ -73,7 +73,7 @@ export default function AdminPage() {
   if (!user) {
     return (
       <main className="pro" style={{ padding: 44 }}>
-        <h1 style={{ fontSize: 34, fontWeight: 900 }}>Admin Dramora</h1>
+        <h1 style={{ fontSize: 34, fontWeight: 900 }}>Admin Serialeo</h1>
         <p className="proMuted" style={{ margin: "14px 0 22px" }}>Conectează-te cu contul de admin.</p>
         <button className="proBtnWhite" onClick={async () => {
           const e = window.prompt("Email admin:");
@@ -101,7 +101,7 @@ export default function AdminPage() {
   return (
     <main className="pro">
       <header className="proNav" style={{ position: "static" }}>
-        <div className="proLogo">DRAMORA <span style={{ color: "#38bdf8", fontSize: 14 }}>ADMIN</span></div>
+        <div className="proLogo">SERIALEO <span style={{ color: "#38bdf8", fontSize: 14 }}>ADMIN</span></div>
         <nav className="proLinks"><Link href="/">← Platforma</Link></nav>
         <div className="proRight">
           <span className="proMuted">{user.email}</span>
@@ -194,7 +194,7 @@ export default function AdminPage() {
             style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: `${heroPos.x}% ${heroPos.y}%`, transform: `scale(${heroPos.zoom})`, filter: "brightness(1.15)", pointerEvents: "none" }} />
           <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg,rgba(10,14,20,.92) 28%,rgba(10,14,20,.15) 65%),linear-gradient(0deg,#0a0e14,transparent 42%)", pointerEvents: "none" }} />
           <div style={{ position: "absolute", left: 34, bottom: 30, pointerEvents: "none" }}>
-            <div style={{ color: "#38bdf8", fontWeight: 900, fontSize: 12, letterSpacing: 2 }}>DRAMORA ORIGINAL</div>
+            <div style={{ color: "#38bdf8", fontWeight: 900, fontSize: 12, letterSpacing: 2 }}>SERIALEO ORIGINAL</div>
             <div style={{ fontSize: 38, fontWeight: 900, lineHeight: 1.05, marginTop: 8, maxWidth: 460 }}>{series.find((s) => s.id === heroId)?.title}</div>
           </div>
         </div>

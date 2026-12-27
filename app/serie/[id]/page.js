@@ -12,7 +12,7 @@ export default function SeriePage({ params }) {
     return (
       <main className="pro">
         <header className="proNav" style={{ position: "static" }}>
-          <a href="/" className="proLogo">DRAMORA</a>
+          <a href="/" className="proLogo">SERIALEO</a>
           <nav className="proLinks"><a href="/">Acasă</a><a href="/search">Caută</a><a href="/profile">Profil</a></nav>
         </header>
         <section className="proSection" style={{ display: "flex", gap: 34, flexWrap: "wrap", alignItems: "flex-start" }}>
@@ -98,7 +98,7 @@ export default function SeriePage({ params }) {
   return (
     <main>
       <header>
-        <Link href="/" className="logo">DRAM<span>ORA</span></Link>
+        <Link href="/" className="logo">SERIAL<span>EO</span></Link>
         <div className="coins">🪙 {coins ?? "…"}</div>
       </header>
 

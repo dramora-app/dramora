@@ -82,7 +82,7 @@ export default function Home() {
         <img key={hero.id} className="proHeroPoster" src={hero.poster} alt={hero.title} style={{ objectPosition: `${heroSettings[hero.id]?.pos_x ?? 50}% ${heroSettings[hero.id]?.pos_y ?? 12}%`, transform: `scale(${heroSettings[hero.id]?.zoom ?? 1})` }} />
         <div className="proHeroShade" />
         <header className="proNav">
-          <div className="proLogo">DRAMORA</div>
+          <div className="proLogo">SERIALEO</div>
           <nav className="proLinks">
             <Link href="/" className="active">Acasă</Link>
             <a href="#serii">Serii</a>
@@ -101,7 +101,7 @@ export default function Home() {
           </div>
         </header>
         <div className="proInfo">
-          <div className="proKicker">DRAMORA ORIGINAL{hero.comingSoon ? " · COMING SOON" : ""}</div>
+          <div className="proKicker">SERIALEO ORIGINAL{hero.comingSoon ? " · COMING SOON" : ""}</div>
           <h1 key={hero.id + "-t"}>{hero.title}</h1>
           <div className="proBadges">
             <span className="proMatch">#{heroIdx % 10 + 1} azi în România</span>
@@ -180,7 +180,7 @@ export default function Home() {
       )}
 
       <section className="proSection">
-        <h2>Personajele Dramora</h2>
+        <h2>Personajele Serialeo</h2>
         <p className="proMuted" style={{ marginBottom: 16 }}>Principalii în toate serialele. Personaje noi apar în fiecare poveste.</p>
         <div className="v3CastGrid">
           {cast.map((c) => (
@@ -195,7 +195,7 @@ export default function Home() {
       </section>
 
       <section className="proSection" id="preturi">
-        <h2>Monede Dramora</h2>
+        <h2>Monede Serialeo</h2>
         <p className="proMuted">Primele 3 episoade din fiecare serie sunt gratuite. Restul: 30 de monede per episod.</p>
         <div className="v3Pricing">
           <div className="v3Price"><div className="v3Big">300 🪙</div><div className="proMuted">10 episoade · 19,99 lei</div><button className="proBtnWhite" style={{ marginTop: 16 }} onClick={() => showToast("Plățile se activează la lansare (Stripe).")}>Cumpără</button></div>
@@ -205,7 +205,7 @@ export default function Home() {
       </section>
 
       <footer className="proFooter">
-        Dramora © 2026 · Mini-serii verticale în română<br />
+        Serialeo © 2026 · Mini-serii verticale în română<br />
         Personaje fictive, generate cu AI și etichetate ca atare.
       </footer>
 

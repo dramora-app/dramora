@@ -37,7 +37,7 @@ export default function ProfilePage() {
   if (!user) {
     return (
       <main className="pro" style={{ padding: 44 }}>
-        <Link href="/" className="proLogo">DRAMORA</Link>
+        <Link href="/" className="proLogo">SERIALEO</Link>
         <h1 style={{ fontSize: 32, fontWeight: 900, marginTop: 26 }}>Nu ești conectat</h1>
         <p className="proMuted" style={{ margin: "12px 0 24px" }}>Intră în cont ca monedele și episoadele tale să rămână salvate.</p>
         <div style={{ display: "flex", gap: 12 }}>
@@ -57,7 +57,7 @@ export default function ProfilePage() {
   return (
     <main className="pro">
       <header className="proNav" style={{ position: "static" }}>
-        <Link href="/" className="proLogo">DRAMORA</Link>
+        <Link href="/" className="proLogo">SERIALEO</Link>
         <nav className="proLinks"><Link href="/">Acasă</Link><Link href="/search">Caută</Link><Link href="/notifications">Notificări</Link></nav>
         <div className="proRight"><span className="proCoins">🪙 {data?.coins ?? "–"}</span></div>
       </header>
