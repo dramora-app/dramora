@@ -50,11 +50,13 @@ export default function Home() {
     setTimeout(() => setToast(""), 2600);
   }
 
-  function toggleList(id, title) {
-    const next = myList.includes(id) ? myList.filter((x) => x !== id) : [...myList, id];
-    setMyList(next);
-    saveListItem(user?.id, id, next.includes(id));
-    showToast(next.includes(id) ? `„${title}” adăugată în Lista mea` : `„${title}” scoasă din Lista mea`);
+  async function toggleList(id, title) {
+    if (!user) { showToast("Intră în cont ca să salvezi în Lista mea."); return; }
+    const adding = !myList.includes(id);
+    const { error } = await saveListItem(user.id, id, adding);
+    if (error) { showToast("Nu am putut salva în baza de date."); return; }
+    setMyList(adding ? [...myList, id] : myList.filter((x) => x !== id));
+    showToast(adding ? `„${title}” adăugată în Lista mea` : `„${title}” scoasă din Lista mea`);
   }
 
   const top10 = [...series].sort((a, b) => (viewCounts[b.id] || 0) - (viewCounts[a.id] || 0)).slice(0, 10);

@@ -2,7 +2,7 @@
 import { use, useEffect, useState } from "react";
 import Link from "next/link";
 import { series } from "../../../lib/data";
-import { getUser, loadRemote } from "../../../lib/store";
+import { getUser, loadRemote, saveListItem, saveLike, saveProgress } from "../../../lib/store";
 import { supabase } from "../../../lib/supabase";
 
 export default function SeriePage({ params }) {
@@ -56,6 +56,8 @@ export default function SeriePage({ params }) {
         setVip(!!remote.vipUntil && new Date(remote.vipUntil) > new Date());
         const mine = remote.unlocked.filter((k) => k.startsWith(s.id + ":")).map((k) => Number(k.split(":")[1]));
         setUnlocked(mine);
+        setSaved(remote.myList.includes(s.id));
+        setLiked((remote.likes || []).includes(s.id));
       }
     }
     supabase.auth.getSession().then(({ data }) => refresh(data.session?.user || null));
@@ -65,6 +67,19 @@ export default function SeriePage({ params }) {
     return () => { sub.subscription.unsubscribe(); window.removeEventListener("focus", onFocus); };
   }, []);
 
+  async function toggleSaved() {
+    if (!user) { showToast("Intră în cont ca să salvezi în Lista mea."); return; }
+    const { error } = await saveListItem(user.id, s.id, !saved);
+    if (error) { showToast("Nu am putut salva în baza de date."); return; }
+    setSaved(!saved);
+    showToast(!saved ? "Salvat în Lista mea" : "Scos din Lista mea");
+  }
+  async function toggleLiked() {
+    if (!user) { showToast("Intră în cont ca să dai like."); return; }
+    const { error } = await saveLike(user.id, s.id, !liked);
+    if (error) { showToast("Nu am putut salva în baza de date."); return; }
+    setLiked(!liked);
+  }
   function showToast(msg) {
     setToast(msg);
     setTimeout(() => setToast(""), 2600);
@@ -116,8 +131,8 @@ export default function SeriePage({ params }) {
           <p style={{ color: "#9a9aad", marginTop: 8 }}>{s.genre} · 2026 · 16+ · {s.totalEpisodes} episoade · HD</p>
           <p style={{ fontSize: 17, lineHeight: 1.6, marginTop: 14, maxWidth: 720 }}>{s.synopsis}</p>
           <div className="actions">
-            <button className={liked ? "on" : ""} onClick={() => setLiked(!liked)}>❤️ {liked ? "34,2K" : "34,1K"}</button>
-            <button className={saved ? "on" : ""} onClick={() => { setSaved(!saved); showToast(saved ? "Scos din lista ta" : "Salvat în lista ta"); }}>🔖 Lista mea</button>
+            <button className={liked ? "on" : ""} onClick={toggleLiked}>❤️ {liked ? "34,2K" : "34,1K"}</button>
+            <button className={saved ? "on" : ""} onClick={toggleSaved}>🔖 Lista mea</button>
             <button onClick={() => { navigator.clipboard?.writeText(window.location.href); showToast("Link copiat! Trimite-l prietenilor."); }}>↗ Distribuie</button>
           </div>
           <h2 style={{ marginTop: 30, fontSize: 24, fontWeight: 900 }}>Sezonul 1</h2>
@@ -167,6 +182,7 @@ export default function SeriePage({ params }) {
         ) : (
           <div style={{ position: "relative" }}>
             <video key={current.n} className="main" src={current.src} poster="/poster1.jpg" controls autoPlay playsInline
+              onTimeUpdate={(e) => { if (user && Math.floor(e.currentTarget.currentTime) % 5 === 0) saveProgress(user.id, s.id, current.n, e.currentTarget.currentTime); }}
               onEnded={() => {
                 const next = s.episodes.find((e) => e.n === current.n + 1);
                 if (next) play(next);
@@ -186,8 +202,8 @@ export default function SeriePage({ params }) {
           Episodul {current.n}: {current.title} · {s.genre}
         </p>
         <div className="actions">
-          <button className={liked ? "on" : ""} onClick={() => setLiked(!liked)}>❤️ {liked ? "34,2K" : "34,1K"}</button>
-          <button className={saved ? "on" : ""} onClick={() => { setSaved(!saved); showToast(saved ? "Scos din lista ta" : "Salvat în lista ta"); }}>🔖 Salvează</button>
+          <button className={liked ? "on" : ""} onClick={toggleLiked}>❤️ {liked ? "34,2K" : "34,1K"}</button>
+          <button className={saved ? "on" : ""} onClick={toggleSaved}>🔖 Salvează</button>
           <button onClick={() => { navigator.clipboard?.writeText(window.location.href); showToast("Link copiat! Trimite-l prietenilor."); }}>↗ Distribuie</button>
         </div>
 
