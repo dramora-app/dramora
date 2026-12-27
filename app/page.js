@@ -14,6 +14,7 @@ export default function Home() {
   const [user, setUser] = useState(null);
   const [role, setRole] = useState("user");
   const [avatar, setAvatar] = useState(null);
+  const [progress, setProgress] = useState([]);
   const [heroSettings, setHeroSettings] = useState({});
   const [viewCounts, setViewCounts] = useState({});
   const topRef = React.useRef(null);
@@ -24,7 +25,7 @@ export default function Home() {
       if (!u) return;
       const remote = await loadRemote(u.id);
       if (remote.coins !== null) setCoins(remote.coins);
-      setMyList(remote.myList); setAvatar(remote.avatar); if (remote.role === "admin") { setRole("admin"); }
+      setMyList(remote.myList); setAvatar(remote.avatar); setProgress(remote.progress || []); if (remote.role === "admin") { setRole("admin"); }
     };
     window.addEventListener("focus", refreshRemote);
     document.addEventListener("visibilitychange", refreshRemote);
@@ -41,7 +42,7 @@ export default function Home() {
       if (u) {
         const remote = await loadRemote(u.id);
         if (remote.coins !== null) setCoins(remote.coins);
-        setMyList(remote.myList); setAvatar(remote.avatar); if (remote.role === "admin") { setRole("admin"); }
+        setMyList(remote.myList); setAvatar(remote.avatar); setProgress(remote.progress || []); if (remote.role === "admin") { setRole("admin"); }
       }
     });
   }, []);
@@ -151,14 +152,29 @@ export default function Home() {
         </div>
       </section>
 
+      {progress.length > 0 && (
       <section className="proRow">
         <h2>Continuă vizionarea</h2>
-        <Link href={`/serie/${hero.id}`} className="proContinue">
-          <img src={hero.poster} alt="" />
-          <div className="proProgress"><div style={{ width: "38%" }} /></div>
-          <div className="proMuted" style={{ marginTop: 8 }}>Ep. 1 „Nunta” · mai ai 41 sec</div>
-        </Link>
+        <div className="proThumbRow">
+        {[...progress].sort((a,b)=>new Date(b.updated_at)-new Date(a.updated_at)).map((pr) => {
+          const s = series.find((x) => x.id === pr.series_id);
+          if (!s) return null;
+          const ep = s.episodes.find((e) => e.n === pr.episode_n);
+          const total = ep ? ep.duration.split(":").reduce((a,v)=>a*60+Number(v),0) : 65;
+          const pct = Math.min(100, Math.round(pr.position_seconds / total * 100));
+          const mm = Math.floor(pr.position_seconds/60), ss = String(pr.position_seconds%60).padStart(2,"0");
+          return (
+            <Link key={pr.series_id} href={`/serie/${s.id}?ep=${pr.episode_n}&t=${pr.position_seconds}`} className="proThumb">
+              <span style={{ position: "relative", display: "block" }}><img src={s.poster} alt={s.title} /></span>
+              <div className="proProgress"><div style={{ width: pct + "%" }} /></div>
+              <div className="proThumbTitle">{s.title}</div>
+              <div className="proMuted" style={{ fontSize: 13 }}>Ep. {pr.episode_n}{ep ? ` „${ep.title}”` : ""} · ai rămas la {mm}:{ss}</div>
+            </Link>
+          );
+        })}
+        </div>
       </section>
+      )}
 
       {saved.length > 0 && (
         <section className="proRow" id="lista">

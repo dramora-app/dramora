@@ -1,5 +1,5 @@
 "use client";
-import { use, useEffect, useState } from "react";
+import { use, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { series } from "../../../lib/data";
 import { getUser, loadRemote, saveListItem, saveLike, saveProgress } from "../../../lib/store";
@@ -21,8 +21,15 @@ export default function SeriePage({ params }) {
   const [range, setRange] = useState(0);
   const [trailer, setTrailer] = useState(false);
 
+  const resumeRef = useRef(null);
   useEffect(() => {
     supabase.rpc("increment_view", { sid: s.id });
+    const q = new URLSearchParams(window.location.search);
+    const epN = Number(q.get("ep")), tSec = Number(q.get("t"));
+    if (epN) {
+      const ep = s.episodes.find((e) => e.n === epN);
+      if (ep) { resumeRef.current = { ep, t: tSec || 0 }; }
+    }
     async function refresh(usr) {
       setUser(usr);
       setAuthChecked(true);
@@ -34,6 +41,14 @@ export default function SeriePage({ params }) {
         setUnlocked(mine);
         setSaved(remote.myList.includes(s.id));
         setLiked((remote.likes || []).includes(s.id));
+        if (resumeRef.current) {
+          const { ep, t: tSec } = resumeRef.current;
+          resumeRef.current = null;
+          const isVip = !!remote.vipUntil && new Date(remote.vipUntil) > new Date();
+          if (ep.src && (isVip || mine.includes(ep.n))) {
+            setCurrent(ep); setView("player"); resumeRef.current = tSec ? { t: tSec } : null;
+          }
+        }
       }
     }
     supabase.auth.getSession().then(({ data }) => refresh(data.session?.user || null));
@@ -61,11 +76,11 @@ export default function SeriePage({ params }) {
     setTimeout(() => setToast(""), 2600);
   }
 
-  async function play(ep) {
+  async function play(ep, seekTo = 0) {
     if (!user) { showToast("Creează cont ca să vezi episoadele. Trailerul e gratuit."); return; }
     if (!ep.src) { showToast(`Episodul ${ep.n} se filmează acum. Revino mâine!`); return; }
     if (vip || unlocked.includes(ep.n)) {
-      setCurrent(ep); setView("player");
+      setCurrent(ep); setView("player"); resumeRef.current = seekTo ? { t: seekTo } : null;
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
@@ -78,7 +93,7 @@ export default function SeriePage({ params }) {
     }
     setCoins(data);
     setUnlocked([...unlocked, ep.n]);
-    setCurrent(ep); setView("player");
+    setCurrent(ep); setView("player"); resumeRef.current = seekTo ? { t: seekTo } : null;
     showToast(`Episodul ${ep.n} deblocat! -${ep.coins} monede`);
   }
 
@@ -162,6 +177,8 @@ export default function SeriePage({ params }) {
         ) : (
           <div style={{ position: "relative" }}>
             <video key={current.n} className="main" src={current.src} poster="/poster1.jpg" controls autoPlay playsInline
+              onLoadedMetadata={(e) => { if (resumeRef.current?.t) { e.currentTarget.currentTime = resumeRef.current.t; resumeRef.current = null; } }}
+              onPause={(e) => { if (user) saveProgress(user.id, s.id, current.n, e.currentTarget.currentTime); }}
               onTimeUpdate={(e) => { if (user && Math.floor(e.currentTarget.currentTime) % 5 === 0) saveProgress(user.id, s.id, current.n, e.currentTarget.currentTime); }}
               onEnded={() => {
                 const next = s.episodes.find((e) => e.n === current.n + 1);
