@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "../../lib/supabase";
 import { getUser, signIn, signOut, loadRemote } from "../../lib/store";
+import { series } from "../../lib/data";
 
 
 export default function AdminPage() {
@@ -14,6 +15,10 @@ export default function AdminPage() {
   const [days, setDays] = useState(30);
   const [msg, setMsg] = useState("");
   const [search, setSearch] = useState("");
+  const [heroId, setHeroId] = useState(series[0].id);
+  const [heroPos, setHeroPos] = useState({ x: 50, y: 12, zoom: 1 });
+  const [heroSettings, setHeroSettings] = useState({});
+  const dragRef = { current: null };
 
   async function refresh() {
     const [u, s] = await Promise.all([
@@ -23,6 +28,8 @@ export default function AdminPage() {
     if (u.data) setUsers(u.data);
     if (s.data?.[0]) setStats(s.data[0]);
     if (u.error) setMsg("Eroare: " + u.error.message);
+    const hs = await supabase.from("hero_settings").select("*");
+    if (hs.data) setHeroSettings(Object.fromEntries(hs.data.map((r) => [r.series_id, r])));
   }
 
   const [role, setRole] = useState(null);
@@ -37,6 +44,15 @@ export default function AdminPage() {
     });
   }, []);
 
+  useEffect(() => {
+    const s = heroSettings[heroId];
+    setHeroPos(s ? { x: s.pos_x, y: s.pos_y, zoom: Number(s.zoom) } : { x: 50, y: 12, zoom: 1 });
+  }, [heroId, heroSettings]);
+  async function saveHero() {
+    const { error } = await supabase.rpc("admin_set_hero", { p_series_id: heroId, p_pos_x: Math.round(heroPos.x), p_pos_y: Math.round(heroPos.y), p_zoom: heroPos.zoom });
+    setMsg(error ? "Eroare: " + error.message : "Încadrare hero salvată. Se vede pe site.");
+    refresh();
+  }
   async function addCoins(target, amt) {
     const { data, error } = await supabase.rpc("admin_add_coins", { target_email: target, amount: amt ?? Number(amount) });
     setMsg(error ? "Eroare: " + error.message : `${target} are acum ${data} monede.`);
@@ -152,6 +168,41 @@ export default function AdminPage() {
             </tbody>
           </table>
           {visible.length === 0 && <p className="proMuted" style={{ marginTop: 14 }}>Niciun utilizator încă. Primul cont creat apare aici.</p>}
+        </div>
+      </section>
+
+
+      <section className="proSection">
+        <h2>Încadrare Hero</h2>
+        <p className="proMuted" style={{ marginBottom: 14 }}>Alege serialul, trage imaginea stânga-dreapta / sus-jos până arată perfect, reglează zoom-ul și salvează. Așa se va afișa pe site.</p>
+        <select value={heroId} onChange={(e) => setHeroId(e.target.value)}
+          style={{ background: "#1c1c1e", border: "1px solid #2c2c2e", color: "#fff", borderRadius: 10, padding: "12px 14px", marginBottom: 16, maxWidth: "100%" }}>
+          {series.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
+        </select>
+        <div
+          onPointerDown={(e) => { dragRef.current = { sx: e.clientX, sy: e.clientY, x: heroPos.x, y: heroPos.y }; e.currentTarget.setPointerCapture(e.pointerId); }}
+          onPointerMove={(e) => {
+            if (!dragRef.current) return;
+            const r = e.currentTarget.getBoundingClientRect();
+            const dx = ((e.clientX - dragRef.current.sx) / r.width) * 100;
+            const dy = ((e.clientY - dragRef.current.sy) / r.height) * 100;
+            setHeroPos((p) => ({ ...p, x: Math.min(100, Math.max(0, dragRef.current.x - dx)), y: Math.min(100, Math.max(0, dragRef.current.y - dy)) }));
+          }}
+          onPointerUp={() => { dragRef.current = null; }}
+          style={{ position: "relative", width: "100%", aspectRatio: "16/7", overflow: "hidden", borderRadius: 14, cursor: "grab", touchAction: "none", background: "#000" }}>
+          <img src={series.find((s) => s.id === heroId)?.poster} alt="" draggable={false}
+            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: `${heroPos.x}% ${heroPos.y}%`, transform: `scale(${heroPos.zoom})`, filter: "brightness(1.15)", pointerEvents: "none" }} />
+          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg,rgba(10,14,20,.92) 28%,rgba(10,14,20,.15) 65%),linear-gradient(0deg,#0a0e14,transparent 42%)", pointerEvents: "none" }} />
+          <div style={{ position: "absolute", left: 34, bottom: 30, pointerEvents: "none" }}>
+            <div style={{ color: "#38bdf8", fontWeight: 900, fontSize: 12, letterSpacing: 2 }}>DRAMORA ORIGINAL</div>
+            <div style={{ fontSize: 38, fontWeight: 900, lineHeight: 1.05, marginTop: 8, maxWidth: 460 }}>{series.find((s) => s.id === heroId)?.title}</div>
+          </div>
+        </div>
+        <div style={{ display: "flex", gap: 18, flexWrap: "wrap", alignItems: "center", marginTop: 16 }}>
+          <label className="proMuted">Zoom <input type="range" min="1" max="1.8" step="0.01" value={heroPos.zoom} onChange={(e) => setHeroPos((p) => ({ ...p, zoom: Number(e.target.value) }))} /></label>
+          <span className="proMuted">X {Math.round(heroPos.x)}% · Y {Math.round(heroPos.y)}% · Zoom {heroPos.zoom.toFixed(2)}</span>
+          <button className="proBtnGray" onClick={() => setHeroPos({ x: 50, y: 12, zoom: 1 })}>Resetează</button>
+          <button className="proBtnWhite" onClick={saveHero}>Salvează încadrarea</button>
         </div>
       </section>
 

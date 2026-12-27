@@ -13,6 +13,7 @@ export default function Home() {
   const [toast, setToast] = useState("");
   const [user, setUser] = useState(null);
   const [role, setRole] = useState("user");
+  const [heroSettings, setHeroSettings] = useState({});
   const [viewCounts, setViewCounts] = useState({});
   const topRef = React.useRef(null);
 
@@ -31,6 +32,9 @@ export default function Home() {
     };
     window.addEventListener("focus", refreshRemote);
     document.addEventListener("visibilitychange", refreshRemote);
+    supabase.from("hero_settings").select("*").then(({ data }) => {
+      if (data) setHeroSettings(Object.fromEntries(data.map((r) => [r.series_id, r])));
+    });
     supabase.from("series_views").select("series_id,views").then(({ data }) => {
       if (data) setViewCounts(Object.fromEntries(data.map((r) => [r.series_id, r.views])));
     });
@@ -73,7 +77,7 @@ export default function Home() {
     <main className="pro">
       <section className="proHero">
         <img key={hero.id + "-bg"} className="proHeroBg" src={hero.poster} alt="" />
-        <img key={hero.id} className="proHeroPoster" src={hero.poster} alt={hero.title} />
+        <img key={hero.id} className="proHeroPoster" src={hero.poster} alt={hero.title} style={{ objectPosition: `${heroSettings[hero.id]?.pos_x ?? 50}% ${heroSettings[hero.id]?.pos_y ?? 12}%`, transform: `scale(${heroSettings[hero.id]?.zoom ?? 1})` }} />
         <div className="proHeroShade" />
         <header className="proNav">
           <div className="proLogo">DRAMORA</div>
