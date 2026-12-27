@@ -38,8 +38,10 @@ export default function Home() {
     supabase.from("series_views").select("series_id,views").then(({ data }) => {
       if (data) setViewCounts(Object.fromEntries(data.map((r) => [r.series_id, r.views])));
     });
-    getUser().then(async (u) => {
+    supabase.auth.getSession().then(async ({ data }) => {
+      const u = data.session?.user || null;
       setUser(u);
+      if (u) { const { data: adm } = await supabase.rpc("is_admin"); if (adm) setRole("admin"); }
       if (u) {
         const remote = await loadRemote(u.id);
         if (remote.coins !== null) setCoins(remote.coins);
