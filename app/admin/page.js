@@ -37,9 +37,11 @@ export default function AdminPage() {
     getUser().then(async (u) => {
       setUser(u);
       if (u) {
+        const { data: adm } = await supabase.rpc("is_admin");
         const remote = await loadRemote(u.id);
-        setRole(remote.role);
-        if (remote.role === "admin") refresh();
+        const r = adm || remote.role === "admin" ? "admin" : "user";
+        setRole(r);
+        if (r === "admin") refresh();
       } else setRole("user");
     });
   }, []);
