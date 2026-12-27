@@ -58,3 +58,6 @@ Platformă proprie de mini-serii verticale (60–70 secunde/episod), competitor 
 
 ## Actualizare 2026-12-28
 Cele 90 de monede se primesc DOAR după verificarea contului cu codul primit pe email. Verificarea emailului se configurează după (acum e dezactivată în Supabase; la configurare: activare Confirm email + bonusul acordat la confirmare, nu la înscriere).
+
+## Regula absoluta 2026-12-28
+NU se lucreaza nimic in local. Totul, absolut totul, doar pe baza de date. Orice functie noua se conecteaza la Supabase din prima si se verifica in baza inainte de raportare.
