@@ -27,7 +27,7 @@ export default function Home() {
       </div>
 
       <section className="v3Hero">
-        <img src={hero.poster} alt={hero.title} />
+        <img src={hero.banner || hero.poster} alt={hero.title} />
         <div className="v3HeroText">
           <div className="v3Kicker">SERIE ORIGINALĂ · DRAMĂ</div>
           <h1>Soția întoarsă <em>din morți</em></h1>

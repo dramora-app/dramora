@@ -180,3 +180,13 @@ body { background: #0d0a14; }
 .epCell { background: #2c2c2e; color: #fff; border: 1px solid transparent; border-radius: 10px; padding: 15px 0; font-size: 15px; cursor: pointer; }
 .epCell:hover { background: #3a3a3c; }
 .epCell.active { background: #3a2f1a; border-color: #c9a35c; font-weight: 800; }
+
+/* Professional polish */
+.v3Card img, .v3Hero img, .v3Continue img { box-shadow: 0 18px 44px rgba(0,0,0,.55); }
+.v3Card { transition: transform .25s ease; }
+.v3Card:hover { transform: translateY(-5px); }
+.v3Card:hover img { outline: 1px solid rgba(201,163,92,.65); }
+.v3BtnPrimary:hover { background: #e8d5ae; }
+.v3BtnGhost:hover { border-color: #c9a35c; color: #e8d5ae; }
+.v3Search:hover { background: #242426; }
+.epCell { transition: background .15s ease, border-color .15s ease; }
