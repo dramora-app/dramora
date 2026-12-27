@@ -2,7 +2,7 @@
 import { use, useEffect, useState } from "react";
 import Link from "next/link";
 import { series } from "../../../lib/data";
-import { getUser, loadRemote, saveCoins, saveUnlocked } from "../../../lib/store";
+import { getUser, loadRemote } from "../../../lib/store";
 import { supabase } from "../../../lib/supabase";
 
 export default function SeriePage({ params }) {
@@ -68,28 +68,26 @@ export default function SeriePage({ params }) {
     setTimeout(() => setToast(""), 2600);
   }
 
-  function play(ep) {
+  async function play(ep) {
     if (!user) { showToast("Creează cont ca să vezi episoadele. Trailerul e gratuit."); return; }
+    if (!ep.src) { showToast(`Episodul ${ep.n} se filmează acum. Revino mâine!`); return; }
     if (vip || ep.free || unlocked.includes(ep.n)) {
       setCurrent(ep);
-      if (!ep.src) showToast(`Episodul ${ep.n} se filmează acum. Revino mâine!`);
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
-    if (coins >= ep.coins) {
-      const newCoins = coins - ep.coins;
-      const newUnlocked = [...unlocked, ep.n];
-      setCoins(newCoins);
-      setUnlocked(newUnlocked);
-      localStorage.setItem("dramora_coins", String(newCoins));
-      localStorage.setItem("dramora_unlocked", JSON.stringify(newUnlocked));
-      saveCoins(user?.id, newCoins);
-      saveUnlocked(user?.id, s.id, ep.n);
-      setCurrent(ep);
-      showToast(`Episodul ${ep.n} deblocat! -${ep.coins} monede`);
-    } else {
-      showToast("Nu ai destule monede. Ia un pachet de pe pagina principală.");
+    const { data, error } = await supabase.rpc("unlock_episode", { p_series_id: s.id, p_episode_n: ep.n });
+    if (error) {
+      showToast(error.message.includes("insufficient_coins")
+        ? "Nu ai destule monede. Ia un pachet de pe pagina principală."
+        : `Episodul ${ep.n} se filmează acum. Revino mâine!`);
+      return;
     }
+    setCoins(data);
+    setUnlocked([...unlocked, ep.n]);
+    localStorage.setItem("dramora_coins", String(data));
+    setCurrent(ep);
+    showToast(`Episodul ${ep.n} deblocat! -${ep.coins} monede`);
   }
 
   return (
@@ -100,7 +98,7 @@ export default function SeriePage({ params }) {
       </header>
 
       <div className="playerWrap">
-        <video key={current.n} className="main" src={current.src || "/videos/ep1.mp4"} poster="/poster1.jpg" controls autoPlay playsInline />
+        <video key={current.n} className="main" src={current.src} poster="/poster1.jpg" controls autoPlay playsInline />
         <h2 style={{ marginTop: 16 }}>{s.title}</h2>
         <p style={{ color: "#9a9aad", marginTop: 6 }}>
           Episodul {current.n}: {current.title} · {s.genre}

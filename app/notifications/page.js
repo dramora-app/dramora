@@ -5,7 +5,7 @@ import { series } from "../../lib/data";
 export default function NotificationsPage() {
   const items = [
     { icon: "🎬", title: "Episod nou", text: `„${series[0].title}” — episodul 1 e disponibil gratuit.`, when: "azi" },
-    { icon: "🪙", title: "100 de monede gratis", text: "Conturile noi primesc 100 de monede la înscriere.", when: "azi" },
+    { icon: "🪙", title: "20 de monede gratis", text: "Conturile noi primesc 20 de monede la înscriere.", when: "azi" },
     { icon: "🔥", title: "În curând", text: "„Miliardarul și menajera” și „Sora mea mi-a furat viața” ajung pe Dramora.", when: "săptămâna asta" },
   ];
   return (
