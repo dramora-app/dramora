@@ -36,7 +36,7 @@ export default function RegisterPage() {
       <img src="/auth-bg.webp" alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center", filter: "brightness(.95)" }} />
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(10,14,20,.18), rgba(10,14,20,.55))" }} />
       <form onSubmit={step === "code" ? verify : submit} style={{ width: "100%", maxWidth: 400, position: "relative", background: "rgba(10,14,20,.86)", backdropFilter: "blur(14px)", border: "1px solid rgba(148,163,184,.25)", boxShadow: "0 30px 80px rgba(0,0,0,.6)", borderRadius: 16, padding: 34 }}>
-        <Link href="/" className="proLogo">SERIALEO</Link>
+        <Link href="/" className="proLogo" style={{ display: "flex", alignItems: "center", gap: 10 }}><img src="/logo.webp" alt="Serialeo" style={{ width: 42, height: 42, borderRadius: 10, objectFit: "cover" }} />SERIAL<span style={{ color: "#38bdf8" }}>EO</span></Link>
         <h1 style={{ fontSize: 30, fontWeight: 900, marginTop: 22 }}>Creează cont</h1>
         <p className="proMuted" style={{ margin: "8px 0 24px" }}>Primești 90 de monede gratis după verificarea contului cu codul primit pe email. 🪙</p>
         {step === "code" ? (

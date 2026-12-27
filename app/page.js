@@ -78,7 +78,7 @@ export default function Home() {
         <img key={hero.id} className="proHeroPoster" src={hero.backdrop || hero.poster} alt={hero.title} style={{ objectPosition: "50% 12%", "--hero-transform": `translate(${(50-(heroSettings[hero.id]?.pos_x ?? 50))*0.6}%, ${(12-(heroSettings[hero.id]?.pos_y ?? 12))*0.6}%) scale(${heroSettings[hero.id]?.zoom ?? 1})` }} />
         <div className="proHeroShade" />
         <header className="proNav">
-          <div className="proLogo">SERIALEO</div>
+          <div className="proLogo" style={{ display: "flex", alignItems: "center", gap: 10 }}><img src="/logo.webp" alt="Serialeo" style={{ width: 38, height: 38, borderRadius: 9, objectFit: "cover" }} />SERIAL<span style={{ color: "#38bdf8" }}>EO</span></div>
           <nav className="proLinks">
             <Link href="/" className="active">Acasă</Link>
             <a href="#serii">Serii</a>
