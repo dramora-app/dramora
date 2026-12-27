@@ -63,12 +63,30 @@ export default function ProfilePage() {
       <section className="proSection" style={{ maxWidth: 860 }}>
         <h2 style={{ fontSize: 32 }}>Cont</h2>
         <div style={{ display: "flex", gap: 18, alignItems: "center", flexWrap: "wrap", marginTop: 8 }}>
-          <div className="proAvatar" style={{ width: 64, height: 64, fontSize: 26, borderRadius: 12 }}>{user.email[0].toUpperCase()}</div>
+          {data?.avatar ? <img src={data.avatar} alt="Avatar" style={{ width: 64, height: 64, borderRadius: 12, objectFit: "cover" }} /> : <div className="proAvatar" style={{ width: 64, height: 64, fontSize: 26, borderRadius: 12 }}>{user.email[0].toUpperCase()}</div>}
           <div>
             <div style={{ fontSize: 20, fontWeight: 900 }}>{user.email}</div>
             <div className="proMuted">Membru din {new Date(user.created_at).toLocaleDateString("ro-RO")}</div>
           </div>
           <button className="proBtnGray" style={{ marginLeft: "auto" }} onClick={() => refresh(user)}>↻ Reîncarcă soldul</button>
+        </div>
+
+        <h3 style={{ marginTop: 28, fontSize: 20, fontWeight: 900 }}>Alege-ți avatarul</h3>
+        <div style={{ display: "flex", gap: 14, marginTop: 14, flexWrap: "wrap" }}>
+          {[1,2,3,4,5].map((n) => {
+            const src = `/avatars/avatar-${n}.jpg`;
+            const active = data?.avatar === src;
+            return (
+              <button key={n} onClick={async () => {
+                const { error } = await supabase.rpc("set_avatar", { p_avatar: src });
+                if (error) { setMsg("Nu am putut salva avatarul în baza de date."); return; }
+                setData({ ...data, avatar: src });
+                setMsg("Avatar salvat în cont.");
+              }} style={{ padding: 0, border: active ? "3px solid #38bdf8" : "3px solid transparent", borderRadius: 16, background: "transparent", cursor: "pointer" }}>
+                <img src={src} alt={`Avatar ${n}`} style={{ width: 84, height: 84, borderRadius: 13, objectFit: "cover", display: "block" }} />
+              </button>
+            );
+          })}
         </div>
 
         <div className="v3Pricing" style={{ maxWidth: "none", marginTop: 24 }}>

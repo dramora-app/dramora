@@ -13,6 +13,7 @@ export default function Home() {
   const [toast, setToast] = useState("");
   const [user, setUser] = useState(null);
   const [role, setRole] = useState("user");
+  const [avatar, setAvatar] = useState(null);
   const [heroSettings, setHeroSettings] = useState({});
   const [viewCounts, setViewCounts] = useState({});
   const topRef = React.useRef(null);
@@ -23,7 +24,7 @@ export default function Home() {
       if (!u) return;
       const remote = await loadRemote(u.id);
       if (remote.coins !== null) setCoins(remote.coins);
-      setMyList(remote.myList); if (remote.role === "admin") { setRole("admin"); }
+      setMyList(remote.myList); setAvatar(remote.avatar); if (remote.role === "admin") { setRole("admin"); }
     };
     window.addEventListener("focus", refreshRemote);
     document.addEventListener("visibilitychange", refreshRemote);
@@ -40,7 +41,7 @@ export default function Home() {
       if (u) {
         const remote = await loadRemote(u.id);
         if (remote.coins !== null) setCoins(remote.coins);
-        setMyList(remote.myList); if (remote.role === "admin") { setRole("admin"); }
+        setMyList(remote.myList); setAvatar(remote.avatar); if (remote.role === "admin") { setRole("admin"); }
       }
     });
   }, []);
@@ -88,7 +89,7 @@ export default function Home() {
             {role === "admin" && <Link href="/admin" className="proBtnWhite" style={{ padding: "8px 14px", fontSize: 13 }}>Admin CRM</Link>}
             <span>🪙 {coins ?? "…"}</span>
             {user ? (
-              <Link href="/profile" className="proAvatar" title={user.email}>✓</Link>
+              <Link href="/profile" className="proAvatar" title={user.email} style={{ overflow: "hidden", padding: 0 }}>{avatar ? <img src={avatar} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : "✓"}</Link>
             ) : (
               <Link href="/login" className="proBtnWhite" style={{ padding: "9px 18px", fontSize: 14 }}>Intră în cont</Link>
             )}
