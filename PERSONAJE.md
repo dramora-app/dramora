@@ -35,8 +35,8 @@ publicul se atașează de aceleași fețe (ca o trupă de teatru).
 - Voce: masculină, caldă, liniștitoare.
 
 ## Regula de producție
-1. Fiecare episod folosește DOAR trupa asta (max 4 personaje).
+1. Elena, Victor, Bianca și Matei sunt personajele PRINCIPALE în toate serialele. Personaje noi pot apărea oricând (secundare, episodice, antagoniști noi) — dar principalii rămân aceiași.
 2. Promptul fiecărui clip începe cu descrierea fixă + referința personajului.
 3. Aceleași voci TTS per personaj în toate serialele.
 4. Decorurile se refolosesc: hotel de lux, penthouse, vilă, spital.
-5. Personaj nou doar dacă povestea o cere absolut — și atunci intră în trupă permanent.
+5. Personajele noi sunt binevenite; dacă revin des, intră în trupă cu referință proprie.

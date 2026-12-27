@@ -210,3 +210,36 @@ body { background: #0d0a14; }
   .v3CastGrid { grid-template-columns: repeat(2, 1fr); }
   .v3CastCard img { height: 190px; }
 }
+
+/* Dramora v4 — feed vertical (template nou) */
+.feed { background: #000; color: #fff; font-family: system-ui, sans-serif; }
+.feedCard { position: relative; height: 100svh; max-height: 920px; overflow: hidden; }
+.feedCard > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.feedTop { position: absolute; top: 0; left: 0; right: 0; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(180deg, rgba(0,0,0,.65), transparent); z-index: 3; }
+.feedLogo { font-size: 22px; font-weight: 900; letter-spacing: -.5px; }
+.feedIcons { display: flex; gap: 20px; font-size: 18px; align-items: center; }
+.feedTabs { position: absolute; top: 70px; left: 0; right: 0; display: flex; gap: 26px; justify-content: center; font-size: 15px; z-index: 3; text-shadow: 0 1px 8px rgba(0,0,0,.8); }
+.feedTabs span { color: #d6d6d6; cursor: pointer; }
+.feedTabs span.active { color: #fff; font-weight: 900; border-bottom: 3px solid #fff; padding-bottom: 5px; }
+.feedActions { position: absolute; right: 16px; bottom: 150px; display: flex; flex-direction: column; gap: 22px; align-items: center; text-align: center; font-size: 11px; z-index: 3; text-shadow: 0 1px 8px rgba(0,0,0,.8); }
+.feedActions button { background: transparent; border: 0; color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; }
+.feedActions .ico { font-size: 32px; }
+.feedInfo { position: absolute; left: 0; right: 84px; bottom: 0; padding: 22px; background: linear-gradient(0deg, rgba(0,0,0,.9), transparent); z-index: 3; }
+.feedBadge { display: inline-block; background: #ff2e4d; font-size: 11px; font-weight: 900; letter-spacing: 1px; padding: 5px 10px; border-radius: 6px; }
+.feedInfo h1, .feedInfo h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 900; line-height: 1.1; margin-top: 12px; letter-spacing: -.5px; }
+.feedQuote { font-size: 15px; line-height: 1.55; color: #e8e8e8; margin-top: 9px; max-width: 520px; }
+.feedChips { display: flex; gap: 8px; margin-top: 13px; font-size: 12px; flex-wrap: wrap; }
+.feedChips span { background: rgba(255,255,255,.18); padding: 6px 11px; border-radius: 999px; }
+.feedPlay { display: block; background: #fff; color: #000; text-align: center; font-weight: 900; padding: 15px; border-radius: 12px; margin-top: 17px; max-width: 420px; }
+.feedPlay:hover { background: #ffd9df; }
+.feedSection { padding: 34px 40px; background: #000; }
+.feedSection h2 { font-size: 22px; font-weight: 900; margin-bottom: 18px; }
+.feedBottomNav { display: flex; justify-content: space-around; position: fixed; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.96); border-top: 1px solid #1c1c1e; padding: 10px 6px 16px; z-index: 50; }
+.feedBottomNav a { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: #9a9a9a; }
+.feedBottomNav a span { font-size: 20px; }
+.feedBottomNav a.active { color: #fff; }
+.feedCenterBtn { background: #ff2e4d; color: #fff !important; width: 46px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 17px !important; font-weight: 900; }
+@media (max-width: 760px) {
+  .feedSection { padding: 28px 16px; }
+  .feedInfo { right: 76px; padding: 18px; }
+}
