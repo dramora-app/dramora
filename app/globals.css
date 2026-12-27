@@ -294,3 +294,7 @@ body { background: #0d0a14; }
   .proFooter { padding: 30px 16px 90px; }
   .proHero { height: 82svh; }
 }
+
+/* Fix crop: nu mai taie capetele */
+.proHero > img { object-position: 72% 18%; }
+.proTopItem img, .proThumb img, .v3Card img, .v3CastCard img, .proContinue img { object-position: center 18%; }
