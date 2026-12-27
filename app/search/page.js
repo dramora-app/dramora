@@ -32,7 +32,7 @@ export default function SearchPage() {
         </div>
         <div className="proThumbRow" style={{ marginTop: 26 }}>
           {results.map((s) => (
-            <Link key={s.id} href={s.comingSoon ? "/" : `/serie/${s.id}`} className="proThumb">
+            <Link key={s.id} href={`/serie/${s.id}`} className="proThumb">
               <img src={s.poster} alt={s.title} />
               <div className="proThumbTitle">{s.title}</div>
               <div className="proMuted">{s.genre} · {s.comingSoon ? "În curând" : `▶ ${s.views}`}</div>

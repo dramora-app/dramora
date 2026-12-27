@@ -105,7 +105,7 @@ export default function Home() {
         <h2>Top 10 azi în România</h2>
         <div className="proTopRow">
           {series.map((s, i) => (
-            <Link key={s.id} href={s.comingSoon ? "/" : `/serie/${s.id}`} className="proTopItem">
+            <Link key={s.id} href={`/serie/${s.id}`} className="proTopItem">
               <span className="proTopNum">{i + 1}</span>
               <span style={{ position: "relative", display: "block" }}><img src={s.poster} alt={s.title} />{s.comingSoon && <span style={{ position: "absolute", top: 10, left: 10, background: "#0ea5e9", color: "#fff", fontWeight: 900, fontSize: 11, letterSpacing: 1, padding: "5px 10px", borderRadius: 6 }}>COMING SOON</span>}</span>
             </Link>
@@ -117,7 +117,7 @@ export default function Home() {
         <h2>Drame de răzbunare</h2>
         <div className="proThumbRow">
           {series.map((s) => (
-            <Link key={s.id} href={s.comingSoon ? "/" : `/serie/${s.id}`} className="proThumb">
+            <Link key={s.id} href={`/serie/${s.id}`} className="proThumb">
               <span style={{ position: "relative", display: "block" }}><img src={s.poster} alt={s.title} />{s.comingSoon && <span style={{ position: "absolute", top: 10, left: 10, background: "#0ea5e9", color: "#fff", fontWeight: 900, fontSize: 11, letterSpacing: 1, padding: "5px 10px", borderRadius: 6 }}>COMING SOON</span>}</span>
               <div className="proThumbTitle">{s.title}</div>
               <div className="proMuted">{s.genre} · {s.comingSoon ? "În curând" : `▶ ${s.views}`}</div>
@@ -140,7 +140,7 @@ export default function Home() {
           <h2>Lista mea</h2>
           <div className="proThumbRow">
             {saved.map((s) => (
-              <Link key={s.id} href={s.comingSoon ? "/" : `/serie/${s.id}`} className="proThumb">
+              <Link key={s.id} href={`/serie/${s.id}`} className="proThumb">
                 <span style={{ position: "relative", display: "block" }}><img src={s.poster} alt={s.title} />{s.comingSoon && <span style={{ position: "absolute", top: 10, left: 10, background: "#0ea5e9", color: "#fff", fontWeight: 900, fontSize: 11, letterSpacing: 1, padding: "5px 10px", borderRadius: 6 }}>COMING SOON</span>}</span>
                 <div className="proThumbTitle">{s.title}</div>
                 <div className="proMuted">{s.genre}</div>

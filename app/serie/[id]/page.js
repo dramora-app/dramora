@@ -7,6 +7,30 @@ import { supabase } from "../../../lib/supabase";
 
 export default function SeriePage({ params }) {
   const s = series.find((x) => x.id === params.id) || series[0];
+  if (s.comingSoon) {
+    return (
+      <main className="pro">
+        <header className="proNav" style={{ position: "static" }}>
+          <a href="/" className="proLogo">DRAMORA</a>
+          <nav className="proLinks"><a href="/">Acasă</a><a href="/search">Caută</a><a href="/profile">Profil</a></nav>
+        </header>
+        <section className="proSection" style={{ display: "flex", gap: 34, flexWrap: "wrap", alignItems: "flex-start" }}>
+          <img src={s.poster} alt={s.title} style={{ width: 300, maxWidth: "86vw", aspectRatio: "2/3", objectFit: "cover", objectPosition: "center 15%", borderRadius: 16 }} />
+          <div style={{ maxWidth: 560 }}>
+            <span style={{ background: "#0ea5e9", color: "#fff", fontWeight: 900, fontSize: 12, letterSpacing: 1, padding: "6px 12px", borderRadius: 6 }}>COMING SOON</span>
+            <h1 style={{ fontSize: 42, fontWeight: 900, marginTop: 18, lineHeight: 1.1 }}>{s.title}</h1>
+            <p className="proMuted" style={{ marginTop: 10 }}>{s.genre} · {s.totalEpisodes} episoade · 16+</p>
+            <p style={{ fontSize: 18, lineHeight: 1.6, marginTop: 18 }}>{s.synopsis}</p>
+            <p className="proMuted" style={{ marginTop: 16 }}>Primele 3 episoade vor fi gratuite. Intrigă maximă, ca de obicei.</p>
+            <div style={{ display: "flex", gap: 12, marginTop: 26, flexWrap: "wrap" }}>
+              <a href="/register" className="proBtnWhite">🔔 Anunță-mă la lansare</a>
+              <a href="/" className="proBtnGray">← Înapoi la catalog</a>
+            </div>
+          </div>
+        </section>
+      </main>
+    );
+  }
   const [current, setCurrent] = useState(s.episodes[0]);
   const [coins, setCoins] = useState(100);
   const [unlocked, setUnlocked] = useState([]);

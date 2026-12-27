@@ -129,7 +129,7 @@ export default function ProfilePage() {
         {saved.length === 0 ? <p className="proMuted">Încă nimic salvat.</p> : (
           <div className="proThumbRow">
             {saved.map((s) => (
-              <Link key={s.id} href={s.comingSoon ? "/" : `/serie/${s.id}`} className="proThumb">
+              <Link key={s.id} href={`/serie/${s.id}`} className="proThumb">
                 <img src={s.poster} alt={s.title} />
                 <div className="proThumbTitle">{s.title}</div>
                 <div className="proMuted">{s.genre}</div>
