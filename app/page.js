@@ -18,10 +18,6 @@ export default function Home() {
   const topRef = React.useRef(null);
 
   useEffect(() => {
-    const l = localStorage.getItem("dramora_mylist");
-    const c = localStorage.getItem("dramora_coins");
-    if (l) setMyList(JSON.parse(l));
-    if (c) setCoins(Number(c));
     if (localStorage.getItem("serialeo_role") === "admin") setRole("admin");
     const refreshRemote = async () => {
       const u = await getUser();
@@ -29,7 +25,6 @@ export default function Home() {
       const remote = await loadRemote(u.id);
       if (remote.coins !== null) setCoins(remote.coins);
       setMyList(remote.myList); if (remote.role === "admin") { setRole("admin"); localStorage.setItem("serialeo_role","admin"); }
-      if (remote.coins !== null) localStorage.setItem("dramora_coins", String(remote.coins));
     };
     window.addEventListener("focus", refreshRemote);
     document.addEventListener("visibilitychange", refreshRemote);
@@ -47,8 +42,6 @@ export default function Home() {
         const remote = await loadRemote(u.id);
         if (remote.coins !== null) setCoins(remote.coins);
         setMyList(remote.myList); if (remote.role === "admin") { setRole("admin"); localStorage.setItem("serialeo_role","admin"); }
-        if (remote.coins !== null) localStorage.setItem("dramora_coins", String(remote.coins));
-        localStorage.setItem("dramora_mylist", JSON.stringify(remote.myList));
       }
     });
   }, []);
@@ -61,7 +54,6 @@ export default function Home() {
   function toggleList(id, title) {
     const next = myList.includes(id) ? myList.filter((x) => x !== id) : [...myList, id];
     setMyList(next);
-    localStorage.setItem("dramora_mylist", JSON.stringify(next));
     saveListItem(user?.id, id, next.includes(id));
     showToast(next.includes(id) ? `„${title}” adăugată în Lista mea` : `„${title}” scoasă din Lista mea`);
   }

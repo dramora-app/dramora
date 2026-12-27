@@ -43,10 +43,6 @@ export default function SeriePage({ params }) {
   const [authChecked, setAuthChecked] = useState(false);
 
   useEffect(() => {
-    const c = localStorage.getItem("dramora_coins");
-    const u = localStorage.getItem("dramora_unlocked");
-    if (c) setCoins(Number(c));
-    if (u) setUnlocked(JSON.parse(u));
     supabase.rpc("increment_view", { sid: s.id });
     async function refresh(usr) {
       setUser(usr);
@@ -57,7 +53,6 @@ export default function SeriePage({ params }) {
         setVip(!!remote.vipUntil && new Date(remote.vipUntil) > new Date());
         const mine = remote.unlocked.filter((k) => k.startsWith(s.id + ":")).map((k) => Number(k.split(":")[1]));
         setUnlocked(mine);
-        if (remote.coins !== null) localStorage.setItem("dramora_coins", String(remote.coins));
         localStorage.setItem("dramora_unlocked", JSON.stringify(mine));
       }
     }
@@ -90,7 +85,6 @@ export default function SeriePage({ params }) {
     }
     setCoins(data);
     setUnlocked([...unlocked, ep.n]);
-    localStorage.setItem("dramora_coins", String(data));
     setCurrent(ep);
     showToast(`Episodul ${ep.n} deblocat! -${ep.coins} monede`);
   }
