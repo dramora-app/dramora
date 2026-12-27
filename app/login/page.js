@@ -19,8 +19,10 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="pro" style={{ minHeight: "100svh", display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}>
-      <form onSubmit={submit} style={{ width: "100%", maxWidth: 400, background: "#11161f", border: "1px solid #1e293b", borderRadius: 16, padding: 34 }}>
+    <main className="pro" style={{ minHeight: "100svh", display: "flex", alignItems: "center", justifyContent: "center", padding: 20, position: "relative", overflow: "hidden" }}>
+      <img src="/posters/hero.webp" alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "70% 15%", filter: "brightness(.45)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(10,14,20,.55), rgba(10,14,20,.88))" }} />
+      <form onSubmit={submit} style={{ width: "100%", maxWidth: 400, position: "relative", background: "rgba(10,14,20,.86)", backdropFilter: "blur(14px)", border: "1px solid rgba(148,163,184,.25)", boxShadow: "0 30px 80px rgba(0,0,0,.6)", borderRadius: 16, padding: 34 }}>
         <Link href="/" className="proLogo">DRAMORA</Link>
         <h1 style={{ fontSize: 30, fontWeight: 900, marginTop: 22 }}>Bine ai revenit</h1>
         <p className="proMuted" style={{ margin: "8px 0 24px" }}>Intră în cont și continuă drama.</p>
