@@ -2,7 +2,7 @@
 import React from "react";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { series, cast } from "../lib/data";
+import { series } from "../lib/data";
 import { getUser, signIn, signOut, loadRemote, saveListItem } from "../lib/store";
 import { supabase } from "../lib/supabase";
 
@@ -180,24 +180,10 @@ export default function Home() {
         </section>
       )}
 
-      <section className="proSection">
-        <h2>Personajele Serialeo</h2>
-        <p className="proMuted" style={{ marginBottom: 16 }}>Principalii în toate serialele. Personaje noi apar în fiecare poveste.</p>
-        <div className="v3CastGrid">
-          {cast.map((c) => (
-            <div key={c.name} className="v3CastCard">
-              <img src={c.img} alt={c.name} />
-              <div className="v3CardTitle">{c.name}</div>
-              <div className="v3CastRole">{c.role}</div>
-              <div className="proMuted">{c.desc}</div>
-            </div>
-          ))}
-        </div>
-      </section>
 
       <section className="proSection" id="preturi">
         <h2>Monede Serialeo</h2>
-        <p className="proMuted">Primele 3 episoade din fiecare serie sunt gratuite. Restul: 30 de monede per episod.</p>
+        <p className="proMuted">Primești 90 de monede cadou la înscriere — primele 3 episoade la un serial la alegere. Apoi 30 de monede per episod sau VIP nelimitat.</p>
         <div className="v3Pricing">
           <div className="v3Price"><div className="v3Big">300 🪙</div><div className="proMuted">10 episoade · 19,99 lei</div><button className="proBtnWhite" style={{ marginTop: 16 }} onClick={() => showToast("Plățile se activează la lansare (Stripe).")}>Cumpără</button></div>
           <div className="v3Price featured"><div className="v3Big">900 🪙</div><div className="proMuted">30 episoade · 44,99 lei</div><button className="proBtnWhite" style={{ marginTop: 16 }} onClick={() => showToast("Plățile se activează la lansare (Stripe).")}>Cumpără</button></div>
