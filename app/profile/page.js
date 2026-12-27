@@ -14,22 +14,20 @@ export default function ProfilePage() {
   const [prefs, setPrefs] = useState({ autoplay: true, notif: true, quality: "Auto", lang: "Română" });
 
   async function refresh(u) {
-    if (u) setData(await loadRemote(u.id));
+    if (u) { const d = await loadRemote(u.id); setData(d); if (d.prefs) setPrefs(d.prefs); }
   }
 
   useEffect(() => {
-    const saved = localStorage.getItem("dramora_prefs");
-    if (saved) setPrefs(JSON.parse(saved));
     getUser().then(async (u) => { setUser(u); setChecked(true); refresh(u); });
     const onFocus = () => getUser().then(refresh);
     window.addEventListener("focus", onFocus);
     return () => window.removeEventListener("focus", onFocus);
   }, []);
 
-  function savePrefs(next) {
+  async function savePrefs(next) {
     setPrefs(next);
-    localStorage.setItem("dramora_prefs", JSON.stringify(next));
-    setMsg("Setări salvate.");
+    const { error } = await supabase.rpc("set_prefs", { p_prefs: next });
+    setMsg(error ? "Eroare la salvare." : "Setări salvate în cont.");
   }
 
   if (!checked) return <main className="pro" style={{ padding: 44 }}>Se încarcă…</main>;

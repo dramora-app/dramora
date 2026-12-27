@@ -53,7 +53,6 @@ export default function SeriePage({ params }) {
         setVip(!!remote.vipUntil && new Date(remote.vipUntil) > new Date());
         const mine = remote.unlocked.filter((k) => k.startsWith(s.id + ":")).map((k) => Number(k.split(":")[1]));
         setUnlocked(mine);
-        localStorage.setItem("dramora_unlocked", JSON.stringify(mine));
       }
     }
     supabase.auth.getSession().then(({ data }) => refresh(data.session?.user || null));

@@ -18,13 +18,12 @@ export default function Home() {
   const topRef = React.useRef(null);
 
   useEffect(() => {
-    if (localStorage.getItem("serialeo_role") === "admin") setRole("admin");
     const refreshRemote = async () => {
       const u = await getUser();
       if (!u) return;
       const remote = await loadRemote(u.id);
       if (remote.coins !== null) setCoins(remote.coins);
-      setMyList(remote.myList); if (remote.role === "admin") { setRole("admin"); localStorage.setItem("serialeo_role","admin"); }
+      setMyList(remote.myList); if (remote.role === "admin") { setRole("admin"); }
     };
     window.addEventListener("focus", refreshRemote);
     document.addEventListener("visibilitychange", refreshRemote);
@@ -37,11 +36,11 @@ export default function Home() {
     supabase.auth.getSession().then(async ({ data }) => {
       const u = data.session?.user || null;
       setUser(u);
-      if (u) { const { data: adm } = await supabase.rpc("is_admin"); if (adm) { setRole("admin"); localStorage.setItem("serialeo_role","admin"); } }
+      if (u) { const { data: adm } = await supabase.rpc("is_admin"); if (adm) { setRole("admin"); } }
       if (u) {
         const remote = await loadRemote(u.id);
         if (remote.coins !== null) setCoins(remote.coins);
-        setMyList(remote.myList); if (remote.role === "admin") { setRole("admin"); localStorage.setItem("serialeo_role","admin"); }
+        setMyList(remote.myList); if (remote.role === "admin") { setRole("admin"); }
       }
     });
   }, []);
