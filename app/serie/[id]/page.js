@@ -71,7 +71,7 @@ export default function SeriePage({ params }) {
   async function play(ep) {
     if (!user) { showToast("Creează cont ca să vezi episoadele. Trailerul e gratuit."); return; }
     if (!ep.src) { showToast(`Episodul ${ep.n} se filmează acum. Revino mâine!`); return; }
-    if (vip || ep.free || unlocked.includes(ep.n)) {
+    if (vip || unlocked.includes(ep.n)) {
       setCurrent(ep);
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
@@ -98,13 +98,13 @@ export default function SeriePage({ params }) {
       </header>
 
       <div className="playerWrap">
-        {authChecked && !user ? (
+        {authChecked && (!user || (!vip && !unlocked.includes(current.n))) ? (
           <div style={{ position: "relative", borderRadius: 16, overflow: "hidden" }}>
             <img src={s.poster} alt={s.title} style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", objectPosition: "center 18%", filter: "brightness(.55)" }} />
             <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14, textAlign: "center", padding: 20 }}>
               <div style={{ fontSize: 46 }}>🔒</div>
-              <div style={{ fontWeight: 900, fontSize: 22, color: "#fff" }}>Episodul se vede doar cu cont</div>
-              <div style={{ color: "#e2e8f0" }}>Creează cont gratis și primești 90 de monede — primele 3 episoade cadou.</div>
+              <div style={{ fontWeight: 900, fontSize: 22, color: "#fff" }}>{user ? "Deblochează episodul cu 30 de monede sau VIP" : "Episodul se vede doar cu cont"}</div>
+              <div style={{ color: "#e2e8f0" }}>{user ? `Ai ${coins} monede. Alege episodul din grilă ca să-l deblochezi.` : "Creează cont gratis și primești 90 de monede — primele 3 episoade cadou."}</div>
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
                 <a href="/register" className="proBtnWhite">Creează cont gratis</a>
                 <a href="/login" className="proBtnGray">Am deja cont</a>
@@ -136,7 +136,7 @@ export default function SeriePage({ params }) {
           <div className="epGrid">
             {Array.from({ length: s.totalEpisodes }, (_, i) => {
               const ep = s.episodes.find((e) => e.n === i + 1) || { n: i + 1, title: "În curând", duration: "1:00", coins: 30 };
-              const open = !!user && (vip || ep.free || unlocked.includes(ep.n));
+              const open = !!user && (vip || unlocked.includes(ep.n));
               return (
                 <button key={ep.n} className={`epCell ${current.n === ep.n ? "active" : ""}`} onClick={() => play(ep)} title={ep.title}>
                   {open ? ep.n : `🔒 ${ep.n}`}
