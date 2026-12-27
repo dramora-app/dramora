@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { series } from "../../../lib/data";
+import { getUser, loadRemote, saveCoins, saveUnlocked } from "../../../lib/store";
 
 export default function SeriePage({ params }) {
   const s = series.find((x) => x.id === params.id) || series[0];
@@ -11,12 +12,24 @@ export default function SeriePage({ params }) {
   const [liked, setLiked] = useState(false);
   const [saved, setSaved] = useState(false);
   const [toast, setToast] = useState("");
+  const [user, setUser] = useState(null);
 
   useEffect(() => {
     const c = localStorage.getItem("dramora_coins");
     const u = localStorage.getItem("dramora_unlocked");
     if (c) setCoins(Number(c));
     if (u) setUnlocked(JSON.parse(u));
+    getUser().then(async (usr) => {
+      setUser(usr);
+      if (usr) {
+        const remote = await loadRemote(usr.id);
+        setCoins(remote.coins);
+        const mine = remote.unlocked.filter((k) => k.startsWith(s.id + ":")).map((k) => Number(k.split(":")[1]));
+        setUnlocked(mine);
+        localStorage.setItem("dramora_coins", String(remote.coins));
+        localStorage.setItem("dramora_unlocked", JSON.stringify(mine));
+      }
+    });
   }, []);
 
   function showToast(msg) {
@@ -38,6 +51,8 @@ export default function SeriePage({ params }) {
       setUnlocked(newUnlocked);
       localStorage.setItem("dramora_coins", String(newCoins));
       localStorage.setItem("dramora_unlocked", JSON.stringify(newUnlocked));
+      saveCoins(user?.id, newCoins);
+      saveUnlocked(user?.id, s.id, ep.n);
       setCurrent(ep);
       showToast(`Episodul ${ep.n} deblocat! -${ep.coins} monede`);
     } else {

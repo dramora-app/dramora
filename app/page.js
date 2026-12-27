@@ -2,18 +2,30 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { series, cast } from "../lib/data";
+import { getUser, signIn, signOut, loadRemote, saveListItem } from "../lib/store";
 
 export default function Home() {
   const hero = series[0];
   const [myList, setMyList] = useState([]);
   const [coins, setCoins] = useState(100);
   const [toast, setToast] = useState("");
+  const [user, setUser] = useState(null);
 
   useEffect(() => {
     const l = localStorage.getItem("dramora_mylist");
     const c = localStorage.getItem("dramora_coins");
     if (l) setMyList(JSON.parse(l));
     if (c) setCoins(Number(c));
+    getUser().then(async (u) => {
+      setUser(u);
+      if (u) {
+        const remote = await loadRemote(u.id);
+        setCoins(remote.coins);
+        setMyList(remote.myList);
+        localStorage.setItem("dramora_coins", String(remote.coins));
+        localStorage.setItem("dramora_mylist", JSON.stringify(remote.myList));
+      }
+    });
   }, []);
 
   function showToast(msg) {
@@ -25,6 +37,7 @@ export default function Home() {
     const next = myList.includes(id) ? myList.filter((x) => x !== id) : [...myList, id];
     setMyList(next);
     localStorage.setItem("dramora_mylist", JSON.stringify(next));
+    saveListItem(user?.id, id, next.includes(id));
     showToast(next.includes(id) ? `„${title}” adăugată în Lista mea` : `„${title}” scoasă din Lista mea`);
   }
 
@@ -46,7 +59,16 @@ export default function Home() {
           <div className="proRight">
             <span>🔍</span>
             <span>🪙 {coins}</span>
-            <div className="proAvatar">C</div>
+            {user ? (
+              <button className="proAvatar" title={user.email} onClick={async () => { await signOut(); setUser(null); showToast("Te-ai deconectat."); }}>✓</button>
+            ) : (
+              <button className="proBtnWhite" style={{ padding: "9px 18px", fontSize: 14 }} onClick={async () => {
+                const email = window.prompt("Emailul tău pentru cont Dramora:");
+                if (!email) return;
+                const { error } = await signIn(email);
+                showToast(error ? "Eroare: " + error.message : "Ți-am trimis linkul de conectare pe email.");
+              }}>Intră în cont</button>
+            )}
           </div>
         </header>
         <div className="proInfo">
