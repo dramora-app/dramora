@@ -98,7 +98,22 @@ export default function SeriePage({ params }) {
       </header>
 
       <div className="playerWrap">
-        <video key={current.n} className="main" src={current.src} poster="/poster1.jpg" controls autoPlay playsInline />
+        {authChecked && !user ? (
+          <div style={{ position: "relative", borderRadius: 16, overflow: "hidden" }}>
+            <img src={s.poster} alt={s.title} style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", objectPosition: "center 18%", filter: "brightness(.55)" }} />
+            <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14, textAlign: "center", padding: 20 }}>
+              <div style={{ fontSize: 46 }}>🔒</div>
+              <div style={{ fontWeight: 900, fontSize: 22, color: "#fff" }}>Episodul se vede doar cu cont</div>
+              <div style={{ color: "#e2e8f0" }}>Creează cont gratis și primești 90 de monede — primele 3 episoade cadou.</div>
+              <div style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
+                <a href="/register" className="proBtnWhite">Creează cont gratis</a>
+                <a href="/login" className="proBtnGray">Am deja cont</a>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <video key={current.n} className="main" src={current.src} poster="/poster1.jpg" controls autoPlay playsInline />
+        )}
         <h2 style={{ marginTop: 16 }}>{s.title}</h2>
         <p style={{ color: "#9a9aad", marginTop: 6 }}>
           Episodul {current.n}: {current.title} · {s.genre}
