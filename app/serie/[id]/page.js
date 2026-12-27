@@ -1,12 +1,13 @@
 "use client";
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 import Link from "next/link";
 import { series } from "../../../lib/data";
 import { getUser, loadRemote, saveCoins, saveUnlocked } from "../../../lib/store";
 import { supabase } from "../../../lib/supabase";
 
 export default function SeriePage({ params }) {
-  const s = series.find((x) => x.id === params.id) || series[0];
+  const { id } = use(params);
+  const s = series.find((x) => x.id === id) || series[0];
   if (s.comingSoon) {
     return (
       <main className="pro">
