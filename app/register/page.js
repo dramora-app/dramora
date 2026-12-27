@@ -26,7 +26,7 @@ export default function RegisterPage() {
       <form onSubmit={submit} style={{ width: "100%", maxWidth: 400, position: "relative", background: "rgba(10,14,20,.86)", backdropFilter: "blur(14px)", border: "1px solid rgba(148,163,184,.25)", boxShadow: "0 30px 80px rgba(0,0,0,.6)", borderRadius: 16, padding: 34 }}>
         <Link href="/" className="proLogo">DRAMORA</Link>
         <h1 style={{ fontSize: 30, fontWeight: 900, marginTop: 22 }}>Creează cont</h1>
-        <p className="proMuted" style={{ margin: "8px 0 24px" }}>Primești 20 de monede gratis la înscriere. 🪙</p>
+        <p className="proMuted" style={{ margin: "8px 0 24px" }}>Primești 90 de monede gratis la înscriere. 🪙</p>
         <label className="proMuted">Email</label>
         <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="numele@email.com"
           style={{ width: "100%", background: "#0a0e14", border: "1px solid #1e293b", color: "#fff", borderRadius: 10, padding: "13px 14px", margin: "6px 0 16px", boxSizing: "border-box" }} />
