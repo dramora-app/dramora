@@ -53,3 +53,6 @@ Plan producție: Cristian plătește tokeni pe alt cont Muse, îl conectează, i
 
 ## Număr episoade (Cristian, 2026-12-27)
 Nu toate serialele au 30 de episoade. Unele au mai multe. Minim 30 de episoade per serial.
+
+## CORECTIE 2026-12-27
+Personajele NU trebuie sa fie fixe. Fiecare serial poate avea personaje proprii, alese pentru poveste. Elena/Victor/Bianca/Matei raman doar pentru "Sotia intoarsa din morti".
