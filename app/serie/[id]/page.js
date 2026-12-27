@@ -22,7 +22,13 @@ export default function SeriePage({ params }) {
             <h1 style={{ fontSize: 42, fontWeight: 900, marginTop: 18, lineHeight: 1.1 }}>{s.title}</h1>
             <p className="proMuted" style={{ marginTop: 10 }}>{s.genre} · {s.totalEpisodes} episoade · 16+</p>
             <p style={{ fontSize: 18, lineHeight: 1.6, marginTop: 18 }}>{s.synopsis}</p>
-            <p className="proMuted" style={{ marginTop: 16 }}>Primele 3 episoade vor fi gratuite. Intrigă maximă, ca de obicei.</p>
+            <p className="proMuted" style={{ marginTop: 16 }}>90 de monede cadou după verificarea contului cu codul primit pe email — primele 3 episoade la un serial la alegere.</p>
+            {s.trailer && (
+              <div style={{ marginTop: 22 }}>
+                <h3 style={{ fontWeight: 900, fontSize: 20, marginBottom: 12 }}>Trailer</h3>
+                <video src={s.trailer} poster={s.poster} controls playsInline style={{ width: 300, maxWidth: "86vw", aspectRatio: "9/16", objectFit: "cover", borderRadius: 16, background: "#000" }} />
+              </div>
+            )}
             <div style={{ display: "flex", gap: 12, marginTop: 26, flexWrap: "wrap" }}>
               <a href="/register" className="proBtnWhite">🔔 Anunță-mă la lansare</a>
               <a href="/" className="proBtnGray">← Înapoi la catalog</a>
@@ -118,7 +124,7 @@ export default function SeriePage({ params }) {
           <div style={{ position: "relative", borderRadius: 16, overflow: "hidden" }}>
             <img src={s.poster} alt={s.title} style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", objectPosition: "center 18%", filter: "brightness(.75)" }} />
             {trailer ? (
-              <video className="main" src="/videos/trailer-sotia.mp4" controls autoPlay playsInline style={{ position: "absolute", inset: 0 }} onEnded={() => setTrailer(false)} />
+              <video className="main" src={s.trailer} controls autoPlay playsInline style={{ position: "absolute", inset: 0 }} onEnded={() => setTrailer(false)} />
             ) : (
             <button onClick={() => setTrailer(true)} style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, background: "transparent", border: 0, color: "#fff", cursor: "pointer" }}>
               <span style={{ width: 76, height: 76, borderRadius: 99, background: "rgba(255,255,255,.92)", color: "#000", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 30 }}>▶</span>
