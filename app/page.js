@@ -105,8 +105,9 @@ export default function Home() {
           <p>{hero.synopsis}</p>
           <div className="proBtns">
             <Link href={`/serie/${hero.id}`} className="proBtnWhite">▶ Redă</Link>
+            <Link href={`/serie/${hero.id}`} className="proBtnGray">ⓘ Mai multe informații</Link>
             <button className="proBtnGray" onClick={() => toggleList(hero.id, hero.title)}>
-              {myList.includes(hero.id) ? "✓ În Lista mea" : "ⓘ Mai multe informații"}
+              {myList.includes(hero.id) ? "✓ În Lista mea" : "+ Lista mea"}
             </button>
           </div>
           <div style={{ display: "flex", gap: 7, marginTop: 26 }}>
