@@ -1,0 +1,42 @@
+# Dramora — Personajele noastre (trupa fixă)
+
+Aceleași personaje în toate serialele = refolosim referințele, descrierile și vocile.
+Nu mai generăm actori noi per serie → mai puțini tokeni, continuitate perfectă,
+publicul se atașează de aceleași fețe (ca o trupă de teatru).
+
+## Trupa
+
+### Elena — protagonista
+- 32 ani, păr lung brunet ondulat, ochi verzi, trăsături puternice, elegantă.
+- Roluri: soția întoarsă din morți / menajera moștenitoare / sora bună.
+- Referință: `public/cast/elena.webp`
+- Descriere fixă pentru prompturi: "Elena, 32-year-old Romanian woman, long dark brown wavy hair, green eyes, elegant strong features"
+- Voce: feminină, calmă, hotărâtă.
+
+### Victor — miliardarul
+- 38 ani, păr scurt închis, barbă scurtă, maxilar puternic, costum negru.
+- Roluri: soțul / miliardarul / fratele geamănelor.
+- Referință: `public/cast/victor.webp`
+- Descriere fixă: "Victor, 38-year-old Romanian man, short dark hair, light stubble, sharp jawline, black tailored suit"
+- Voce: masculină, gravă, autoritară.
+
+### Bianca — antagonista
+- 29 ani, păr lung blond, ochi albaștri, zâmbet dulce care ascunde gelozie.
+- Roluri: sora mireasă / rivala / sora rea.
+- Referință: `public/cast/bianca.webp`
+- Descriere fixă: "Bianca, 29-year-old Romanian woman, long blonde hair, blue eyes, sweet innocent smile"
+- Voce: feminină, dulce la suprafață, tăioasă dedesubt.
+
+### Matei — salvatorul
+- 40 ani, păr închis cu tâmple cărunte, ochi calzi, barbă ușoară, halat de medic.
+- Roluri: medicul / avocatul / prietenul loial.
+- Referință: `public/cast/matei.webp`
+- Descriere fixă: "Matei, 40-year-old Romanian man, dark hair graying at temples, kind warm eyes, light beard"
+- Voce: masculină, caldă, liniștitoare.
+
+## Regula de producție
+1. Fiecare episod folosește DOAR trupa asta (max 4 personaje).
+2. Promptul fiecărui clip începe cu descrierea fixă + referința personajului.
+3. Aceleași voci TTS per personaj în toate serialele.
+4. Decorurile se refolosesc: hotel de lux, penthouse, vilă, spital.
+5. Personaj nou doar dacă povestea o cere absolut — și atunci intră în trupă permanent.

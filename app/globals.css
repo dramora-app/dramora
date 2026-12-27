@@ -190,3 +190,23 @@ body { background: #0d0a14; }
 .v3BtnGhost:hover { border-color: #c9a35c; color: #e8d5ae; }
 .v3Search:hover { background: #242426; }
 .epCell { transition: background .15s ease, border-color .15s ease; }
+
+/* Professional app features */
+.v3SearchBox { flex: 1; max-width: 420px; background: #1c1c1e; border-radius: 12px; padding: 0 14px; display: flex; align-items: center; gap: 9px; height: 42px; }
+.v3SearchBox input { flex: 1; background: transparent; border: 0; outline: 0; color: #fff; font-size: 14px; min-width: 0; }
+.v3SearchBox input::placeholder { color: #8e8e93; }
+.v3SearchBox button { background: transparent; border: 0; color: #8e8e93; cursor: pointer; font-size: 14px; }
+.v3Coins { background: #1c1c1e; color: #f5c518; font-weight: 700; padding: 10px 14px; border-radius: 12px; font-size: 14px; white-space: nowrap; }
+.v3Tabs span { cursor: pointer; }
+.v3Nav a { cursor: pointer; }
+.v3CardWrap { display: flex; flex-direction: column; }
+.v3SaveBtn { margin-top: 10px; background: #1c1c1e; color: #e8d5ae; border: 1px solid #2c2c2e; border-radius: 999px; padding: 8px 0; font-size: 13px; font-weight: 600; cursor: pointer; }
+.v3SaveBtn:hover { border-color: #c9a35c; }
+.v3CastGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 22px 14px; }
+.v3CastCard img { width: 100%; height: 250px; object-fit: cover; object-position: top; border-radius: 10px; display: block; box-shadow: 0 18px 44px rgba(0,0,0,.55); }
+.v3CastRole { color: #c9a35c; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin: 3px 0; }
+@media (max-width: 760px) {
+  .v3Coins { display: none; }
+  .v3CastGrid { grid-template-columns: repeat(2, 1fr); }
+  .v3CastCard img { height: 190px; }
+}
