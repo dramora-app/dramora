@@ -129,7 +129,7 @@ export default function Home() {
           <button aria-label="Înapoi" onClick={() => topRef.current?.scrollBy({ left: -640, behavior: "smooth" })} style={{ position: "absolute", left: 6, top: "38%", zIndex: 5, width: 44, height: 44, borderRadius: "50%", border: 0, background: "rgba(10,14,20,.82)", color: "#fff", fontSize: 22, cursor: "pointer" }}>‹</button>
           <button aria-label="Înainte" onClick={() => topRef.current?.scrollBy({ left: 640, behavior: "smooth" })} style={{ position: "absolute", right: 6, top: "38%", zIndex: 5, width: 44, height: 44, borderRadius: "50%", border: 0, background: "rgba(10,14,20,.82)", color: "#fff", fontSize: 22, cursor: "pointer" }}>›</button>
           <div className="proTopRow" ref={topRef} style={{ scrollBehavior: "smooth" }}>
-          {[...series].sort((a, b) => (viewCounts[b.id] || 0) - (viewCounts[a.id] || 0)).slice(0, 10).map((s, i) => (
+          {top10.map((s, i) => (
             <Link key={s.id} href={`/serie/${s.id}`} className="proTopItem">
               <span className="proTopNum">{i + 1}</span>
               <span style={{ position: "relative", display: "block" }}><img src={s.poster} alt={s.title} />{s.comingSoon && <span style={{ position: "absolute", top: 10, left: 10, background: "#0ea5e9", color: "#fff", fontWeight: 900, fontSize: 11, letterSpacing: 1, padding: "5px 10px", borderRadius: 6 }}>COMING SOON</span>}</span>
