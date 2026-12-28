@@ -223,7 +223,13 @@ export default function Home() {
 
       <footer className="proFooter">
         Serialeo © 2026 · Mini-serii verticale în română<br />
-        Personaje fictive, generate cu AI și etichetate ca atare.
+        Personaje fictive, generate cu AI și etichetate ca atare.<br />
+        <span style={{ display: "inline-flex", gap: 18, marginTop: 10, flexWrap: "wrap", justifyContent: "center" }}>
+          <Link href="/termeni">Termeni și condiții</Link>
+          <Link href="/confidentialitate">Confidențialitate</Link>
+          <Link href="/rambursare">Rambursare</Link>
+          <a href="mailto:contact@serialeo.com">Contact</a>
+        </span>
       </footer>
 
       {toast && <div className="toast">{toast}</div>}

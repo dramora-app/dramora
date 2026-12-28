@@ -83,7 +83,7 @@ function CheckoutInner() {
             {msg && <p style={{ marginTop: 14, color: "#f87171", fontSize: 14 }}>{msg}</p>}
             <p className="proMuted" style={{ marginTop: 16, fontSize: 12, lineHeight: 1.6 }}>
               🔒 Plata este procesată de Stripe. Serialeo nu îți vede și nu îți stochează datele cardului.
-              După plată, monedele sau VIP-ul apar automat în cont.
+              După plată, monedele sau VIP-ul apar automat în cont. Prin plată accepți <Link href="/termeni" target="_blank" style={{ color: "#38bdf8" }}>Termenii</Link> și <Link href="/rambursare" target="_blank" style={{ color: "#38bdf8" }}>Politica de rambursare</Link> și ceri livrarea imediată a conținutului digital.
             </p>
           </aside>
         </div>

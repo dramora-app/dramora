@@ -10,6 +10,7 @@ export default function RegisterPage() {
   const [busy, setBusy] = useState(false);
   const [code, setCode] = useState("");
   const [step, setStep] = useState("form");
+  const [agree, setAgree] = useState(false);
 
   async function submit(e) {
     e.preventDefault();
@@ -52,10 +53,14 @@ export default function RegisterPage() {
           style={{ width: "100%", background: "#0a0e14", border: "1px solid #1e293b", color: "#fff", borderRadius: 10, padding: "13px 14px", margin: "6px 0 16px", boxSizing: "border-box" }} />
         <label className="proMuted">Parolă</label>
         <input type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="minim 6 caractere"
-          style={{ width: "100%", background: "#0a0e14", border: "1px solid #1e293b", color: "#fff", borderRadius: 10, padding: "13px 14px", margin: "6px 0 22px", boxSizing: "border-box" }} />
+          style={{ width: "100%", background: "#0a0e14", border: "1px solid #1e293b", color: "#fff", borderRadius: 10, padding: "13px 14px", margin: "6px 0 18px", boxSizing: "border-box" }} />
+        <label style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: 14, color: "#cbd5e1", marginBottom: 20, cursor: "pointer", lineHeight: 1.5 }}>
+          <input type="checkbox" required checked={agree} onChange={(e) => setAgree(e.target.checked)} style={{ width: 18, height: 18, marginTop: 2, accentColor: "#38bdf8", flexShrink: 0 }} />
+          <span>Sunt de acord cu <Link href="/termeni" target="_blank" style={{ color: "#38bdf8", fontWeight: 700 }}>Termenii și condițiile</Link>, <Link href="/confidentialitate" target="_blank" style={{ color: "#38bdf8", fontWeight: 700 }}>Politica de confidențialitate</Link> și <Link href="/rambursare" target="_blank" style={{ color: "#38bdf8", fontWeight: 700 }}>Politica de rambursare</Link>. Am cel puțin 16 ani.</span>
+        </label>
           </>
         )}
-        <button className="proBtnWhite" disabled={busy} style={{ width: "100%", padding: 14 }}>
+        <button className="proBtnWhite" disabled={busy || (step !== "code" && !agree)} style={{ width: "100%", padding: 14, opacity: step !== "code" && !agree ? .55 : 1 }} data-x="1">
           {busy ? "Se procesează…" : step === "code" ? "Verifică codul" : "Creează cont gratis"}
         </button>
         {msg && <p style={{ marginTop: 14, color: msg.startsWith("Eroare") ? "#f87171" : "#4ade80", fontSize: 14 }}>{msg}</p>}
