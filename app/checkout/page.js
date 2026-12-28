@@ -1,0 +1,97 @@
+"use client";
+import { Suspense, useEffect, useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { supabase } from "../../lib/supabase";
+
+const PACKS = {
+  coins300: { title: "300 monede", sub: "10 episoade la alegere", price: "19,99 lei", note: "Plată unică · monedele nu expiră", icon: "🪙" },
+  coins900: { title: "900 monede", sub: "30 de episoade la alegere", price: "44,99 lei", note: "Plată unică · cel mai avantajos", icon: "🪙", badge: "POPULAR" },
+  vip: { title: "VIP nelimitat", sub: "Toate episoadele, fără limite", price: "39,99 lei/lună", note: "Abonament lunar · anulezi oricând", icon: "👑" },
+};
+
+function CheckoutInner() {
+  const params = useSearchParams();
+  const [pack, setPack] = useState(params.get("pack") in PACKS ? params.get("pack") : "coins900");
+  const [user, setUser] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState("");
+
+  useEffect(() => {
+    supabase.auth.getUser().then(({ data }) => setUser(data?.user || null));
+  }, []);
+
+  async function pay() {
+    if (!user) { window.location.href = "/login"; return; }
+    setBusy(true); setMsg("");
+    const { data } = await supabase.auth.getSession();
+    const r = await fetch("/api/checkout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${data.session.access_token}` },
+      body: JSON.stringify({ pack }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (j.url) window.location.href = j.url;
+    else { setBusy(false); setMsg(j.error || "Plățile nu sunt încă active. Revino curând."); }
+  }
+
+  const p = PACKS[pack];
+  return (
+    <main className="pro" style={{ minHeight: "100svh", padding: "28px 20px 60px", position: "relative", overflow: "hidden" }}>
+      <img src="/auth-bg.webp" alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", filter: "brightness(.8)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(10,14,20,.35), rgba(10,14,20,.92))" }} />
+      <div style={{ position: "relative", maxWidth: 980, margin: "0 auto" }}>
+        <Link href="/" className="proLogo" style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
+          <img src="/logo.webp" alt="Serialeo" style={{ width: 42, height: 42, borderRadius: 10, objectFit: "cover" }} />
+          SERIAL<span style={{ color: "#38bdf8" }}>EO</span>
+        </Link>
+        <h1 style={{ fontSize: 38, fontWeight: 900, marginTop: 34 }}>Finalizează comanda</h1>
+        <p className="proMuted" style={{ marginTop: 8 }}>Plată securizată cu cardul, prin Stripe. Monedele și VIP-ul se activează automat în contul tău.</p>
+
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 22, marginTop: 30, alignItems: "start" }}>
+          <section style={{ display: "grid", gap: 12 }}>
+            {Object.entries(PACKS).map(([key, v]) => (
+              <button key={key} onClick={() => setPack(key)} style={{
+                textAlign: "left", cursor: "pointer", borderRadius: 16, padding: 20, color: "#fff",
+                background: pack === key ? "rgba(14,165,233,.16)" : "rgba(10,14,20,.78)",
+                border: pack === key ? "2px solid #38bdf8" : "1px solid rgba(148,163,184,.28)",
+                backdropFilter: "blur(12px)",
+              }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <strong style={{ fontSize: 20 }}>{v.icon} {v.title}</strong>
+                  {v.badge && <span style={{ background: "#38bdf8", color: "#04121f", fontWeight: 900, fontSize: 11, padding: "4px 8px", borderRadius: 999 }}>{v.badge}</span>}
+                </div>
+                <div className="proMuted" style={{ marginTop: 6 }}>{v.sub}</div>
+                <div style={{ marginTop: 12, fontSize: 24, fontWeight: 900 }}>{v.price}</div>
+                <div className="proMuted" style={{ marginTop: 4, fontSize: 13 }}>{v.note}</div>
+              </button>
+            ))}
+          </section>
+
+          <aside style={{ background: "rgba(10,14,20,.86)", backdropFilter: "blur(14px)", border: "1px solid rgba(148,163,184,.25)", borderRadius: 16, padding: 26, boxShadow: "0 30px 80px rgba(0,0,0,.6)" }}>
+            <h2 style={{ fontSize: 22, fontWeight: 900 }}>Sumar</h2>
+            <div style={{ display: "flex", justifyContent: "space-between", marginTop: 18 }}><span>{p.title}</span><strong>{p.price}</strong></div>
+            <div className="proMuted" style={{ marginTop: 6, fontSize: 13 }}>{p.note}</div>
+            <hr style={{ borderColor: "rgba(148,163,184,.2)", margin: "18px 0" }} />
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 18 }}><span>Total</span><strong>{p.price}</strong></div>
+            <p className="proMuted" style={{ marginTop: 14, fontSize: 13 }}>
+              {user ? `Cont: ${user.email}` : "Trebuie să fii logat ca să plătești."}
+            </p>
+            <button className="proBtnWhite" disabled={busy} onClick={pay} style={{ width: "100%", padding: 15, marginTop: 18, fontSize: 16 }}>
+              {busy ? "Te redirecționăm la plată…" : user ? "Plătește securizat cu cardul" : "Intră în cont"}
+            </button>
+            {msg && <p style={{ marginTop: 14, color: "#f87171", fontSize: 14 }}>{msg}</p>}
+            <p className="proMuted" style={{ marginTop: 16, fontSize: 12, lineHeight: 1.6 }}>
+              🔒 Plata este procesată de Stripe. Serialeo nu îți vede și nu îți stochează datele cardului.
+              După plată, monedele sau VIP-ul apar automat în cont.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+export default function CheckoutPage() {
+  return <Suspense><CheckoutInner /></Suspense>;
+}

@@ -215,9 +215,9 @@ export default function Home() {
         <h2>Monede Serialeo</h2>
         <p className="proMuted">Primești 90 de monede cadou după verificarea contului cu codul primit pe email — primele 3 episoade la un serial la alegere. Apoi 30 de monede per episod sau VIP nelimitat.</p>
         <div className="v3Pricing">
-          <div className="v3Price"><div className="v3Big">300 🪙</div><div className="proMuted">10 episoade · 19,99 lei</div><button className="proBtnWhite" style={{ marginTop: 16 }} onClick={() => buy("coins300")}>Cumpără</button></div>
-          <div className="v3Price featured"><div className="v3Big">900 🪙</div><div className="proMuted">30 episoade · 44,99 lei</div><button className="proBtnWhite" style={{ marginTop: 16 }} onClick={() => buy("coins900")}>Cumpără</button></div>
-          <div className="v3Price"><div className="v3Big">👑 VIP</div><div className="proMuted">Totul nelimitat · 39,99 lei/lună</div><button className="proBtnWhite" style={{ marginTop: 16 }} onClick={() => buy("vip")}>Abonează-te</button></div>
+          <div className="v3Price"><div className="v3Big">300 🪙</div><div className="proMuted">10 episoade · 19,99 lei</div><button className="proBtnWhite" style={{ marginTop: 16 }} onClick={() => window.location.href = "/checkout?pack=coins300"}>Cumpără</button></div>
+          <div className="v3Price featured"><div className="v3Big">900 🪙</div><div className="proMuted">30 episoade · 44,99 lei</div><button className="proBtnWhite" style={{ marginTop: 16 }} onClick={() => window.location.href = "/checkout?pack=coins900"}>Cumpără</button></div>
+          <div className="v3Price"><div className="v3Big">👑 VIP</div><div className="proMuted">Totul nelimitat · 39,99 lei/lună</div><button className="proBtnWhite" style={{ marginTop: 16 }} onClick={() => window.location.href = "/checkout?pack=vip"}>Abonează-te</button></div>
         </div>
       </section>
 
