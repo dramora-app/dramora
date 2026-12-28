@@ -36,7 +36,10 @@ export default function LoginPage() {
           {busy ? "Se conectează…" : "Intră în cont"}
         </button>
         {msg && <p style={{ marginTop: 14, color: "#f87171", fontSize: 14 }}>{msg}</p>}
-        <p className="proMuted" style={{ marginTop: 22, textAlign: "center" }}>
+        <p style={{ marginTop: 16, textAlign: "center" }}>
+          <Link href="/forgot-password" style={{ color: "#38bdf8", fontWeight: 700, fontSize: 14 }}>Ai uitat parola?</Link>
+        </p>
+        <p className="proMuted" style={{ marginTop: 14, textAlign: "center" }}>
           Nu ai cont? <Link href="/register" style={{ color: "#38bdf8", fontWeight: 700 }}>Creează cont</Link>
         </p>
       </form>
