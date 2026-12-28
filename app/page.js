@@ -146,7 +146,10 @@ export default function Home() {
         return (
           <section key={cat} className="proRow">
             <h2>{cat}</h2>
-            <div className="proThumbRow">
+            <div style={{ position: "relative" }}>
+            <button aria-label="Înapoi" onClick={(e) => e.currentTarget.parentElement.querySelector(".proCatRow")?.scrollBy({ left: -640, behavior: "smooth" })} style={{ position: "absolute", left: 6, top: "38%", zIndex: 5, width: 44, height: 44, borderRadius: "50%", border: 0, background: "rgba(10,14,20,.82)", color: "#fff", fontSize: 22, cursor: "pointer" }}>‹</button>
+            <button aria-label="Înainte" onClick={(e) => e.currentTarget.parentElement.querySelector(".proCatRow")?.scrollBy({ left: 640, behavior: "smooth" })} style={{ position: "absolute", right: 6, top: "38%", zIndex: 5, width: 44, height: 44, borderRadius: "50%", border: 0, background: "rgba(10,14,20,.82)", color: "#fff", fontSize: 22, cursor: "pointer" }}>›</button>
+            <div className="proCatRow">
               {items.map((s) => (
                 <Link key={s.id} href={`/serie/${s.id}`} className="proThumb">
                   <span style={{ position: "relative", display: "block" }}><img src={s.poster} alt={s.title} />{s.comingSoon && <span style={{ position: "absolute", top: 10, left: 10, background: "#0ea5e9", color: "#fff", fontWeight: 900, fontSize: 11, letterSpacing: 1, padding: "5px 10px", borderRadius: 6 }}>COMING SOON</span>}</span>
@@ -154,6 +157,7 @@ export default function Home() {
                   <div className="proMuted">{s.category} · {s.comingSoon ? "În curând" : `▶ ${s.views}`}</div>
                 </Link>
               ))}
+            </div>
             </div>
           </section>
         );

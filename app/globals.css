@@ -406,3 +406,8 @@ video:fullscreen { object-fit:contain !important; background:#000; }
 .proThumbRow { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)) !important; }
 .proThumb img { width: 100% !important; height: auto !important; aspect-ratio: 2/3; object-fit: cover; object-position: center top !important; border-radius: 10px; }
 .proTopPoster img { object-position: center top !important; }
+
+.proCatRow { display: flex; gap: 8px; overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; -ms-overflow-style: none; padding-bottom: 4px; }
+.proCatRow::-webkit-scrollbar { display: none; }
+.proCatRow .proThumb { flex: 0 0 180px; }
+@media (max-width: 768px) { .proCatRow .proThumb { flex-basis: 132px; } }
