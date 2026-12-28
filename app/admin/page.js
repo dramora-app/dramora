@@ -191,9 +191,9 @@ export default function AdminPage() {
             setHeroPos((p) => ({ ...p, x: Math.min(100, Math.max(0, dragRef.current.x - dx)), y: Math.min(100, Math.max(0, dragRef.current.y - dy)) }));
           }}
           onPointerUp={() => { dragRef.current = null; }}
-          style={{ position: "relative", width: "100%", aspectRatio: "16/7", overflow: "hidden", borderRadius: 14, cursor: "grab", touchAction: "none", background: "#000" }}>
-          <img src={series.find((s) => s.id === heroId)?.poster} alt="" draggable={false}
-            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 12%", transform: `translate(${(50-heroPos.x)*0.6}%, ${(12-heroPos.y)*0.6}%) scale(${heroPos.zoom})`, filter: "brightness(1.15)", pointerEvents: "none" }} />
+          style={{ position: "relative", width: "100%", aspectRatio: "16/9", overflow: "hidden", borderRadius: 14, cursor: "grab", touchAction: "none", background: "#000" }}>
+          <img src={(() => { const s = series.find((x) => x.id === heroId); return s?.backdrop || s?.poster; })()} alt="" draggable={false}
+            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 12%", transform: `translate(${(50-heroPos.x)*0.6}%, ${(12-heroPos.y)*0.6}%) scale(${heroPos.zoom})`, filter: "brightness(1.15) saturate(1.06)", pointerEvents: "none" }} />
           <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg,rgba(10,14,20,.92) 28%,rgba(10,14,20,.15) 65%),linear-gradient(0deg,#0a0e14,transparent 42%)", pointerEvents: "none" }} />
           <div style={{ position: "absolute", left: 34, bottom: 30, pointerEvents: "none" }}>
             <div style={{ color: "#38bdf8", fontWeight: 900, fontSize: 12, letterSpacing: 2 }}>SERIALEO ORIGINAL</div>
