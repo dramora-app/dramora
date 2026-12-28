@@ -28,7 +28,7 @@ export async function POST(req) {
   const origin = req.headers.get("origin") || "https://www.serialeo.com";
   const session = await stripe.checkout.sessions.create({
     mode: p.mode,
-    payment_method_types: ["card"],
+    allowed_payment_method_types: ["card"],
     customer_email: user.email,
     line_items: [{
       quantity: 1,
