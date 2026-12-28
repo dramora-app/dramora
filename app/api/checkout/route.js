@@ -23,6 +23,7 @@ export async function POST(req) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return Response.json({ error: "Trebuie să fii logat." }, { status: 401 });
 
+  try {
   const stripe = new Stripe(secret);
   const origin = req.headers.get("origin") || "https://www.serialeo.com";
   const session = await stripe.checkout.sessions.create({
@@ -42,4 +43,5 @@ export async function POST(req) {
     cancel_url: `${origin}/?plata=anulata`,
   });
   return Response.json({ url: session.url });
+  } catch (e) { console.error("stripe checkout", e); return Response.json({ error: e.message || "Eroare Stripe." }, { status: 500 }); }
 }
