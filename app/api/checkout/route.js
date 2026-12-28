@@ -11,7 +11,7 @@ const PACKS = {
 
 export async function POST(req) {
   const secret = process.env.STRIPE_SECRET_KEY;
-  if (!secret) return Response.json({ error: "Plățile nu sunt încă active." }, { status: 503 });
+  if (!secret) return Response.json({ error: "Eroare la plată. Încearcă din nou." }, { status: 503 });
   const { pack } = await req.json().catch(() => ({}));
   const p = PACKS[pack];
   if (!p) return Response.json({ error: "Pachet invalid." }, { status: 400 });

@@ -52,7 +52,7 @@ export default function Home() {
     if (!data?.session) { showToast("Intră în cont ca să cumperi."); return; }
     const r = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${data.session.access_token}` }, body: JSON.stringify({ pack }) });
     const j = await r.json().catch(() => ({}));
-    if (j.url) window.location.href = j.url; else showToast(j.error || "Plățile nu sunt încă active.");
+    if (j.url) window.location.href = j.url; else showToast(j.error || "Eroare la plată. Încearcă din nou.");
   }
   function showToast(msg) {
     setToast(msg);

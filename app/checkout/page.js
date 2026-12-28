@@ -32,7 +32,7 @@ function CheckoutInner() {
     });
     const j = await r.json().catch(() => ({}));
     if (j.url) window.location.href = j.url;
-    else { setBusy(false); setMsg(j.error || "Plățile nu sunt încă active. Revino curând."); }
+    else { setBusy(false); setMsg(j.error || "Eroare la plată. Încearcă din nou."); }
   }
 
   const p = PACKS[pack];
