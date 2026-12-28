@@ -2,7 +2,7 @@
 import React from "react";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { series } from "../lib/data";
+import { series, categories } from "../lib/data";
 import { getUser, signIn, signOut, loadRemote, saveListItem } from "../lib/store";
 import { supabase } from "../lib/supabase";
 
@@ -139,18 +139,26 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="proRow" id="serii">
-        <h2>Drame de răzbunare</h2>
-        <div className="proThumbRow">
-          {series.map((s) => (
-            <Link key={s.id} href={`/serie/${s.id}`} className="proThumb">
-              <span style={{ position: "relative", display: "block" }}><img src={s.poster} alt={s.title} />{s.comingSoon && <span style={{ position: "absolute", top: 10, left: 10, background: "#0ea5e9", color: "#fff", fontWeight: 900, fontSize: 11, letterSpacing: 1, padding: "5px 10px", borderRadius: 6 }}>COMING SOON</span>}</span>
-              <div className="proThumbTitle">{s.title}</div>
-              <div className="proMuted">{s.genre} · {s.comingSoon ? "În curând" : `▶ ${s.views}`}</div>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <div id="serii">
+      {categories.map((cat) => {
+        const items = series.filter((x) => x.category === cat);
+        if (!items.length) return null;
+        return (
+          <section key={cat} className="proRow">
+            <h2>{cat}</h2>
+            <div className="proThumbRow">
+              {items.map((s) => (
+                <Link key={s.id} href={`/serie/${s.id}`} className="proThumb">
+                  <span style={{ position: "relative", display: "block" }}><img src={s.poster} alt={s.title} />{s.comingSoon && <span style={{ position: "absolute", top: 10, left: 10, background: "#0ea5e9", color: "#fff", fontWeight: 900, fontSize: 11, letterSpacing: 1, padding: "5px 10px", borderRadius: 6 }}>COMING SOON</span>}</span>
+                  <div className="proThumbTitle">{s.title}</div>
+                  <div className="proMuted">{s.category} · {s.comingSoon ? "În curând" : `▶ ${s.views}`}</div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        );
+      })}
+      </div>
 
       {progress.length > 0 && (
       <section className="proRow">
