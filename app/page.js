@@ -61,7 +61,7 @@ export default function Home() {
     showToast(adding ? `„${title}” adăugată în Lista mea` : `„${title}” scoasă din Lista mea`);
   }
 
-  const top10 = [...series].sort((a, b) => { const liveA = (a.episodes?.some(e => e.src) || a.trailer) ? 1 : 0; const liveB = (b.episodes?.some(e => e.src) || b.trailer) ? 1 : 0; if (liveB !== liveA) return liveB - liveA; return (viewCounts[b.id] || 0) - (viewCounts[a.id] || 0); }).slice(0, 10);
+  const top10 = [...series].sort((a, b) => { const pin = { "sotia-intoarsa-din-morti": 0, "regele-alpha": 1 }; const pa = pin[a.id], pb = pin[b.id]; if (pa !== undefined || pb !== undefined) return (pa ?? 99) - (pb ?? 99); const liveA = (a.episodes?.some(e => e.src) || a.trailer) ? 1 : 0; const liveB = (b.episodes?.some(e => e.src) || b.trailer) ? 1 : 0; if (liveB !== liveA) return liveB - liveA; return (viewCounts[b.id] || 0) - (viewCounts[a.id] || 0); }).slice(0, 10);
   const hero = top10[heroIdx % top10.length] || series[0];
 
   useEffect(() => {
