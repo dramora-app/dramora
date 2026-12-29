@@ -49,6 +49,8 @@ export async function POST(req) {
       },
     }],
     metadata: { user_id: user.id, pack, coins: String(p.coins), coupon: couponCode },
+    // Metadata pe abonament, ca webhook-ul invoice.paid să știe cui prelungește VIP-ul la reînnoire.
+    ...(p.mode === "subscription" ? { subscription_data: { metadata: { user_id: user.id, pack } } } : {}),
     success_url: `${origin}/profile?plata=ok`,
     cancel_url: `${origin}/?plata=anulata`,
   });
