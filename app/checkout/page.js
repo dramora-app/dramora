@@ -5,9 +5,9 @@ import { useSearchParams } from "next/navigation";
 import { supabase } from "../../lib/supabase";
 
 const PACKS = {
-  coins300: { title: "300 monede", sub: "10 episoade la alegere", price: "19,99 lei", note: "Plată unică · monedele nu expiră", icon: "🪙" },
-  coins900: { title: "900 monede", sub: "30 de episoade la alegere", price: "44,99 lei", note: "Plată unică · cel mai avantajos", icon: "🪙", badge: "POPULAR" },
-  vip: { title: "VIP nelimitat", sub: "Toate episoadele, fără limite", price: "39,99 lei/lună", note: "Abonament lunar · anulezi oricând", icon: "👑" },
+  coins300: { title: "300 monede", sub: "10 episoade la alegere", price: "19,99 lei", amount: 1999, note: "Plată unică · monedele nu expiră", icon: "🪙" },
+  coins900: { title: "900 monede", sub: "30 de episoade la alegere", price: "44,99 lei", amount: 4499, note: "Plată unică · cel mai avantajos", icon: "🪙", badge: "POPULAR" },
+  vip: { title: "VIP nelimitat", sub: "Toate episoadele, fără limite", price: "39,99 lei/lună", amount: 3999, note: "Abonament lunar · anulezi oricând", icon: "👑" },
 };
 
 function CheckoutInner() {
@@ -75,7 +75,7 @@ function CheckoutInner() {
             <div style={{ display: "flex", justifyContent: "space-between", marginTop: 18 }}><span>{p.title}</span><strong>{p.price}</strong></div>
             <div className="proMuted" style={{ marginTop: 6, fontSize: 13 }}>{p.note}</div>
             <hr style={{ borderColor: "rgba(148,163,184,.2)", margin: "18px 0" }} />
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 18 }}><span>Total</span><strong>{p.price}</strong></div>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 18 }}><span>Total</span><strong>{discount > 0 ? <><s style={{ color: "#64748b", marginRight: 8, fontSize: 15 }}>{p.price}</s><span style={{ color: "#4ade80" }}>{(Math.max(200, Math.round(p.amount * (100 - discount) / 100)) / 100).toFixed(2).replace(".", ",")} lei{pack === "vip" ? "/lună" : ""}</span></> : p.price}</strong></div>
             <div style={{ display: "flex", gap: 8, marginTop: 16 }}>
               <input value={coupon} onChange={(e) => { setCoupon(e.target.value.toUpperCase()); setDiscount(0); }} placeholder="Cod de reducere" style={{ flex: 1, background: "#0a0e14", border: "1px solid #1e293b", color: "#fff", borderRadius: 10, padding: "12px 13px", textTransform: "uppercase" }} />
               <button className="proBtnGray" style={{ padding: "12px 16px", fontSize: 14 }} onClick={async () => {
@@ -87,7 +87,7 @@ function CheckoutInner() {
                 setDiscount(c.percent_off); setMsg(`Reducere ${c.percent_off}% aplicată.`);
               }}>Aplică</button>
             </div>
-            {discount > 0 && <div style={{ display: "flex", justifyContent: "space-between", marginTop: 12, color: "#4ade80" }}><span>Reducere {discount}%</span><strong>−{discount}%</strong></div>}
+            {discount > 0 && <div style={{ display: "flex", justifyContent: "space-between", marginTop: 12, color: "#4ade80" }}><span>Reducere {discount}%</span><strong>−{((p.amount - Math.max(200, Math.round(p.amount * (100 - discount) / 100))) / 100).toFixed(2).replace(".", ",")} lei</strong></div>}
             <p className="proMuted" style={{ marginTop: 14, fontSize: 13 }}>
               {user ? `Cont: ${user.email}` : "Trebuie să fii logat ca să plătești."}
             </p>
