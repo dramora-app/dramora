@@ -12,7 +12,7 @@ const PACKS = {
 export async function POST(req) {
   const secret = process.env.STRIPE_SECRET_KEY;
   if (!secret) return Response.json({ error: "Eroare la plată. Încearcă din nou." }, { status: 503 });
-  const { pack } = await req.json().catch(() => ({}));
+  const { pack, coupon } = await req.json().catch(() => ({}));
   const p = PACKS[pack];
   if (!p) return Response.json({ error: "Pachet invalid." }, { status: 400 });
 
@@ -24,6 +24,15 @@ export async function POST(req) {
   if (!user) return Response.json({ error: "Trebuie să fii logat." }, { status: 401 });
 
   try {
+  let amount = p.amount, couponCode = "";
+  if (coupon) {
+    const { data: c } = await supabase.from("coupons").select("*").eq("code", String(coupon).trim().toUpperCase()).maybeSingle();
+    if (!c || !c.active) return Response.json({ error: "Cod de reducere invalid." }, { status: 400 });
+    if (c.expires_at && new Date(c.expires_at) < new Date()) return Response.json({ error: "Codul de reducere a expirat." }, { status: 400 });
+    if (c.max_uses && c.used_count >= c.max_uses) return Response.json({ error: "Codul de reducere a fost folosit de prea multe ori." }, { status: 400 });
+    amount = Math.max(200, Math.round(p.amount * (100 - c.percent_off) / 100));
+    couponCode = c.code;
+  }
   const stripe = new Stripe(secret);
   const origin = req.headers.get("origin") || "https://www.serialeo.com";
   const session = await stripe.checkout.sessions.create({
@@ -34,12 +43,12 @@ export async function POST(req) {
       quantity: 1,
       price_data: {
         currency: "ron",
-        unit_amount: p.amount,
+        unit_amount: amount,
         product_data: { name: p.name },
         ...(p.mode === "subscription" ? { recurring: { interval: "month" } } : {}),
       },
     }],
-    metadata: { user_id: user.id, pack, coins: String(p.coins) },
+    metadata: { user_id: user.id, pack, coins: String(p.coins), coupon: couponCode },
     success_url: `${origin}/profile?plata=ok`,
     cancel_url: `${origin}/?plata=anulata`,
   });

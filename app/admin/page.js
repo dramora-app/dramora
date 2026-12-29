@@ -15,6 +15,11 @@ export default function AdminPage() {
   const [days, setDays] = useState(30);
   const [msg, setMsg] = useState("");
   const [search, setSearch] = useState("");
+  const [coupons, setCoupons] = useState([]);
+  const [cpCode, setCpCode] = useState("");
+  const [cpPercent, setCpPercent] = useState(20);
+  const [cpMax, setCpMax] = useState("");
+  const [cpDays, setCpDays] = useState("");
   const [heroId, setHeroId] = useState(series[0].id);
   const [heroPos, setHeroPos] = useState({ x: 50, y: 12, zoom: 1 });
   const [heroSettings, setHeroSettings] = useState({});
@@ -28,6 +33,8 @@ export default function AdminPage() {
     if (u.data) setUsers(u.data);
     if (s.data?.[0]) setStats(s.data[0]);
     if (u.error) setMsg("Eroare: " + u.error.message);
+    const cp = await supabase.from("coupons").select("*").order("created_at", { ascending: false });
+    if (cp.data) setCoupons(cp.data);
     const hs = await supabase.from("hero_settings").select("*");
     if (hs.data) setHeroSettings(Object.fromEntries(hs.data.map((r) => [r.series_id, r])));
   }
@@ -173,6 +180,48 @@ export default function AdminPage() {
         </div>
       </section>
 
+
+      <section className="proSection">
+        <h2>🎟️ Cupoane de reducere</h2>
+        <p className="proMuted" style={{ marginBottom: 14 }}>Creează un cod, clientul îl introduce la checkout și primește reducerea la monede sau VIP.</p>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+          <input value={cpCode} onChange={(e) => setCpCode(e.target.value.toUpperCase())} placeholder="COD (ex: BINEAI VENIT20)" style={{ background: "#1c1c1e", border: "1px solid #2c2c2e", color: "#fff", borderRadius: 10, padding: "12px 14px", minWidth: 220, textTransform: "uppercase" }} />
+          <button className="proBtnGray" onClick={() => setCpCode("SERIALEO" + Math.random().toString(36).slice(2, 7).toUpperCase())}>🎲 Generează</button>
+          <label className="proMuted">Reducere % <input type="number" min="1" max="100" value={cpPercent} onChange={(e) => setCpPercent(e.target.value)} style={{ background: "#1c1c1e", border: "1px solid #2c2c2e", color: "#fff", borderRadius: 10, padding: "12px 14px", width: 90 }} /></label>
+          <label className="proMuted">Max utilizări <input type="number" min="1" value={cpMax} onChange={(e) => setCpMax(e.target.value)} placeholder="∞" style={{ background: "#1c1c1e", border: "1px solid #2c2c2e", color: "#fff", borderRadius: 10, padding: "12px 14px", width: 100 }} /></label>
+          <label className="proMuted">Valabil zile <input type="number" min="1" value={cpDays} onChange={(e) => setCpDays(e.target.value)} placeholder="∞" style={{ background: "#1c1c1e", border: "1px solid #2c2c2e", color: "#fff", borderRadius: 10, padding: "12px 14px", width: 100 }} /></label>
+          <button className="proBtnWhite" onClick={async () => {
+            if (!cpCode.trim()) { setMsg("Scrie un cod."); return; }
+            const expires = cpDays ? new Date(Date.now() + Number(cpDays) * 86400000).toISOString() : null;
+            const { error } = await supabase.rpc("admin_create_coupon", { p_code: cpCode.trim(), p_percent: Number(cpPercent), p_max_uses: cpMax ? Number(cpMax) : null, p_expires_at: expires });
+            setMsg(error ? "Eroare: " + error.message : `Cupon ${cpCode.trim()} creat: -${cpPercent}%`);
+            refresh();
+          }}>Creează cupon</button>
+        </div>
+        <div style={{ overflowX: "auto", marginTop: 18 }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
+            <thead><tr style={{ textAlign: "left", color: "#94a3b8", borderBottom: "1px solid #1e293b" }}>
+              <th style={{ padding: 10 }}>Cod</th><th style={{ padding: 10 }}>Reducere</th><th style={{ padding: 10 }}>Folosit</th><th style={{ padding: 10 }}>Expiră</th><th style={{ padding: 10 }}>Stare</th><th style={{ padding: 10 }}>Acțiuni</th>
+            </tr></thead>
+            <tbody>
+              {coupons.map((c) => (
+                <tr key={c.code} style={{ borderBottom: "1px solid #141a24", opacity: c.active ? 1 : .5 }}>
+                  <td style={{ padding: 10, fontWeight: 900 }}>{c.code}</td>
+                  <td style={{ padding: 10 }}>-{c.percent_off}%</td>
+                  <td style={{ padding: 10 }}>{c.used_count}{c.max_uses ? ` / ${c.max_uses}` : ""}</td>
+                  <td style={{ padding: 10 }}>{c.expires_at ? new Date(c.expires_at).toLocaleDateString("ro-RO") : "—"}</td>
+                  <td style={{ padding: 10 }}>{c.active ? "✅ Activ" : "⛔ Oprit"}</td>
+                  <td style={{ padding: 10, whiteSpace: "nowrap" }}>
+                    <button className="proBtnGray" style={{ padding: "7px 13px", fontSize: 13, marginRight: 8 }} onClick={() => navigator.clipboard?.writeText(c.code)}>Copiază</button>
+                    <button className="proBtnGray" style={{ padding: "7px 13px", fontSize: 13 }} onClick={async () => { await supabase.rpc("admin_toggle_coupon", { p_code: c.code, p_active: !c.active }); refresh(); }}>{c.active ? "Oprește" : "Activează"}</button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {coupons.length === 0 && <p className="proMuted" style={{ marginTop: 14 }}>Niciun cupon încă.</p>}
+        </div>
+      </section>
 
       <section className="proSection">
         <h2>Încadrare Hero</h2>

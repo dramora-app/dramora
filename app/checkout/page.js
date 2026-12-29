@@ -16,6 +16,8 @@ function CheckoutInner() {
   const [user, setUser] = useState(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
+  const [coupon, setCoupon] = useState("");
+  const [discount, setDiscount] = useState(0);
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => setUser(data?.user || null));
@@ -28,7 +30,7 @@ function CheckoutInner() {
     const r = await fetch("/api/checkout", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${data.session.access_token}` },
-      body: JSON.stringify({ pack }),
+      body: JSON.stringify({ pack, coupon: coupon.trim() || undefined }),
     });
     const j = await r.json().catch(() => ({}));
     if (j.url) window.location.href = j.url;
@@ -74,6 +76,18 @@ function CheckoutInner() {
             <div className="proMuted" style={{ marginTop: 6, fontSize: 13 }}>{p.note}</div>
             <hr style={{ borderColor: "rgba(148,163,184,.2)", margin: "18px 0" }} />
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: 18 }}><span>Total</span><strong>{p.price}</strong></div>
+            <div style={{ display: "flex", gap: 8, marginTop: 16 }}>
+              <input value={coupon} onChange={(e) => { setCoupon(e.target.value.toUpperCase()); setDiscount(0); }} placeholder="Cod de reducere" style={{ flex: 1, background: "#0a0e14", border: "1px solid #1e293b", color: "#fff", borderRadius: 10, padding: "12px 13px", textTransform: "uppercase" }} />
+              <button className="proBtnGray" style={{ padding: "12px 16px", fontSize: 14 }} onClick={async () => {
+                if (!coupon.trim()) return;
+                const { data: c } = await supabase.from("coupons").select("*").eq("code", coupon.trim()).maybeSingle();
+                if (!c || !c.active) { setDiscount(0); setMsg("Cod de reducere invalid."); return; }
+                if (c.expires_at && new Date(c.expires_at) < new Date()) { setDiscount(0); setMsg("Codul a expirat."); return; }
+                if (c.max_uses && c.used_count >= c.max_uses) { setDiscount(0); setMsg("Codul a fost folosit de prea multe ori."); return; }
+                setDiscount(c.percent_off); setMsg(`Reducere ${c.percent_off}% aplicată.`);
+              }}>Aplică</button>
+            </div>
+            {discount > 0 && <div style={{ display: "flex", justifyContent: "space-between", marginTop: 12, color: "#4ade80" }}><span>Reducere {discount}%</span><strong>−{discount}%</strong></div>}
             <p className="proMuted" style={{ marginTop: 14, fontSize: 13 }}>
               {user ? `Cont: ${user.email}` : "Trebuie să fii logat ca să plătești."}
             </p>

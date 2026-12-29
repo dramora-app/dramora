@@ -27,6 +27,10 @@ export async function POST(req) {
         const { data } = await supabase.from("profiles").select("coins").eq("id", userId).single();
         await supabase.from("profiles").update({ coins: (data?.coins || 0) + coins }).eq("id", userId);
       }
+      if (s.metadata?.coupon) {
+        const { data: c } = await supabase.from("coupons").select("used_count").eq("code", s.metadata.coupon).maybeSingle();
+        if (c) await supabase.from("coupons").update({ used_count: c.used_count + 1 }).eq("code", s.metadata.coupon);
+      }
       if (pack === "vip") {
         const until = new Date(Date.now() + 31 * 24 * 3600 * 1000).toISOString();
         await supabase.from("profiles").update({ vip_until: until }).eq("id", userId);
