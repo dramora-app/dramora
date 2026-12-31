@@ -32,10 +32,37 @@ export const viewport = {
   themeColor: "#0a0e14",
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.serialeo.com/#organization",
+      name: "Serialeo",
+      url: "https://www.serialeo.com",
+      logo: "https://www.serialeo.com/icon-192.png",
+      sameAs: ["https://www.tiktok.com/@serialeo"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.serialeo.com/#website",
+      name: "Serialeo",
+      alternateName: "serialeo.com",
+      url: "https://www.serialeo.com",
+      inLanguage: "ro-RO",
+      publisher: { "@id": "https://www.serialeo.com/#organization" },
+    },
+  ],
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="ro">
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         {children}
         <Analytics />
       </body>
